@@ -241,13 +241,28 @@ export const PROJECTS: Project[] = [
   {
     id: 'project-04',
     number: '04',
-    title: 'Dorcas Moïra — Portfolio mannequin',
-    category: 'Site web',
+    title: 'DORCAS MOÏRA',
+    category: 'Site web (Portfolio)',
     description:
-      'Portfolio éditorial et immersif pour mannequin professionnel, pensé pour sublimer l\'image de marque et valoriser les collaborations de prestige.',
+      'Un portfolio éditorial et immersif pour une mannequin, pensé d\'abord pour le mobile : direction artistique haute couture, galeries photo et vidéo.',
     slug: 'dorcas-moira',
-    status: 'draft',
+    video: '/videos/dorcas-moira.mp4',
+    poster: '/videos/dorcas-moira-poster.jpg',
     images: [],
+    url: 'https://www.dorcasmoiraportfolio.live',
+    challenge:
+      'Présenter l\'univers d\'une mannequin (Afro Fashion Muse) de façon aussi élégante qu\'un magazine de mode, avec une priorité absolue au mobile.',
+    solution:
+      'Direction artistique noir et cuivre, hero éditorial avec photo détourée, chapitres photo, vidéo, comp card (mensurations), parcours, contact WhatsApp et réseaux sociaux.',
+    technologies: [
+      'HTML/CSS/JS',
+      'GSAP',
+      'Déploiement Vercel',
+      'Domaine personnalisé',
+      'Optimisation des images (AVIF/WebP)',
+      'Référencement',
+    ],
+    status: 'published',
   },
 ];
 

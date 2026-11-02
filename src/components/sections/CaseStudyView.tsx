@@ -199,10 +199,106 @@ export default function CaseStudyView({ project }: CaseStudyViewProps) {
               <p className="type-lead" style={{ color: 'var(--color-cream-dim)', fontSize: 'var(--text-body-lg)' }}>
                 {project.description}
               </p>
+              {project.url && (
+                <div style={{ marginTop: '1.5rem' }}>
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary"
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
+                  >
+                    Voir le site
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              )}
             </div>
           </div>
         </div>
       </section>
+
+      {/* ------------------------------------------------------------
+         DÉTAILS DU PROJET (Le défi, Ce que nous avons conçu, Technologies)
+         ------------------------------------------------------------ */}
+      {(project.challenge || project.solution || (project.technologies && project.technologies.length > 0)) && (
+        <section
+          style={{
+            paddingBlock: 'clamp(3rem, 5vw, 4.5rem)',
+            paddingInline: 'var(--grid-gutter)',
+            borderBottom: '1px solid var(--color-border)',
+            backgroundColor: 'var(--color-surface)',
+          }}
+        >
+          <div style={{ maxWidth: 'var(--container)', margin: '0 auto' }}>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(12, 1fr)',
+                gap: 'var(--grid-gutter)',
+                alignItems: 'start',
+              }}
+              className="cs-details-grid"
+            >
+              {project.challenge && (
+                <div style={{ gridColumn: 'span 6' }} className="cs-details-col">
+                  <span className="type-label" style={{ display: 'block', marginBottom: '1rem' }}>
+                    Le défi
+                  </span>
+                  <p className="type-body-lg" style={{ color: 'var(--color-cream-dim)', lineHeight: 1.6 }}>
+                    {project.challenge}
+                  </p>
+                </div>
+              )}
+
+              {project.solution && (
+                <div style={{ gridColumn: 'span 6' }} className="cs-details-col">
+                  <span className="type-label" style={{ display: 'block', marginBottom: '1rem' }}>
+                    Ce que nous avons conçu
+                  </span>
+                  <p className="type-body-lg" style={{ color: 'var(--color-cream-dim)', lineHeight: 1.6 }}>
+                    {project.solution}
+                  </p>
+                </div>
+              )}
+
+              {project.technologies && project.technologies.length > 0 && (
+                <div
+                  style={{
+                    gridColumn: 'span 12',
+                    marginTop: '1.5rem',
+                    borderTop: '1px solid var(--color-border)',
+                    paddingTop: '2rem',
+                  }}
+                  className="cs-details-col"
+                >
+                  <span className="type-label" style={{ display: 'block', marginBottom: '1rem' }}>
+                    Technologies & Savoir-faire
+                  </span>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.625rem' }}>
+                    {project.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        style={{
+                          fontFamily: 'var(--font-mono)',
+                          fontSize: 'var(--text-small)',
+                          color: 'var(--color-cream)',
+                          backgroundColor: 'var(--color-surface-elevated)',
+                          border: '1px solid var(--color-border)',
+                          borderRadius: 'var(--radius-full)',
+                          padding: '0.375rem 1rem',
+                        }}
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ------------------------------------------------------------
          2. ZONE MÉDIA UNIQUE — UN SEUL VISUEL À LA FOIS (SCROLL STORYTELLING)
@@ -325,11 +421,12 @@ export default function CaseStudyView({ project }: CaseStudyViewProps) {
                   {media.type === 'video' ? (
                     <video
                       src={media.src}
+                      poster={project.poster}
                       autoPlay
                       muted
                       loop
                       playsInline
-                      preload="metadata"
+                      preload="none"
                       style={{
                         maxWidth: '100%',
                         maxHeight: '100%',
@@ -446,6 +543,13 @@ export default function CaseStudyView({ project }: CaseStudyViewProps) {
           }
           .cs-media-item {
             padding: 0.75rem !important;
+          }
+          .cs-details-grid {
+            grid-template-columns: 1fr !important;
+            gap: 2rem !important;
+          }
+          .cs-details-col {
+            grid-column: span 12 !important;
           }
         }
       `}</style>
