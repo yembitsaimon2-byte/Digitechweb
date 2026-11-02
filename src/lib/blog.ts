@@ -84,22 +84,39 @@ export function extractHeadings(content: string): HeadingItem[] {
 
 /**
  * Extrait les questions et réponses de la section "## Questions fréquentes" pour JSON-LD.
+ * Chaque ### représente une question, le paragraphe suivant représente la réponse mot pour mot.
  */
 export function extractFaqs(content: string): FaqItem[] {
-  const faqSectionRegex = /## Questions fréquentes([\s\S]*?)(?=\n## |\n#[^#]|$)/i;
+  const faqSectionRegex = /## Questions fréquentes\s*([\s\S]*?)(?=\n## |\n#[^#]|\n---|$)/i;
   const match = content.match(faqSectionRegex);
   if (!match) return [];
 
   const sectionBody = match[1];
   const items: FaqItem[] = [];
-  const parts = sectionBody.split(/\n### /).filter(Boolean);
+  const questionBlocks = sectionBody.split(/\n###\s+/).filter(Boolean);
 
-  for (const part of parts) {
-    const lines = part.trim().split('\n');
-    const question = lines[0].replace(/[*_#]/g, '').trim();
-    const answer = lines.slice(1).join(' ').trim().replace(/\s+/g, ' ');
-    if (question && answer) {
-      items.push({ question, answer });
+  for (const block of questionBlocks) {
+    const trimmed = block.trim();
+    if (!trimmed) continue;
+
+    const firstLineEnd = trimmed.indexOf('\n');
+    const question = (firstLineEnd === -1 ? trimmed : trimmed.slice(0, firstLineEnd))
+      .replace(/[*_#]/g, '')
+      .trim();
+
+    if (firstLineEnd === -1) continue;
+
+    const remaining = trimmed.slice(firstLineEnd).trim();
+    const paragraphs = remaining.split(/\n\s*\n/);
+    const answerParagraph = paragraphs[0] ? paragraphs[0].trim() : '';
+
+    const cleanAnswer = answerParagraph
+      .replace(/\r?\n/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+    if (question && cleanAnswer) {
+      items.push({ question, answer: cleanAnswer });
     }
   }
 
