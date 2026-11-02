@@ -44,9 +44,14 @@ export interface Project {
   description: string;
   slug: string;
   video?: string;
+  poster?: string;
   images?: string[];
   placeholder?: boolean;
   status?: 'published' | 'draft';
+  url?: string;
+  challenge?: string;
+  solution?: string;
+  technologies?: string[];
 }
 
 export interface MethodStep {

@@ -332,11 +332,11 @@ export function ProjectVisual({ number, project }: { number?: string; project?: 
         <video
           ref={videoRef}
           src={video}
-          autoPlay
+          poster={project?.poster}
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           style={{
             width: '100%',
             height: '100%',

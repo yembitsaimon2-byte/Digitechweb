@@ -19,10 +19,35 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: 'Projet introuvable | Digitech Web' };
   }
 
+  const posterImage = project.poster || (project.images && project.images[0]) || '/images/digi-logo.png';
+  const canonicalUrl = `https://www.digitechweb.online/realisations/${slug}`;
+
   return {
     title: `${project.title} — Case Study | Digitech Web`,
     description: project.description,
-    alternates: { canonical: `https://www.digitechweb.online/realisations/${slug}` },
+    alternates: { canonical: canonicalUrl },
+    openGraph: {
+      title: `${project.title} — Case Study | Digitech Web`,
+      description: project.description,
+      url: canonicalUrl,
+      siteName: 'Digitech Web',
+      locale: 'fr_FR',
+      type: 'article',
+      images: [
+        {
+          url: posterImage,
+          width: 1200,
+          height: 630,
+          alt: project.title,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${project.title} — Case Study | Digitech Web`,
+      description: project.description,
+      images: [posterImage],
+    },
   };
 }
 
@@ -34,6 +59,29 @@ export default async function ProjectPage({ params }: Props) {
 
   if (!project) notFound();
 
-  return <CaseStudyView project={project} />;
-}
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    name: project.title,
+    headline: `${project.title} — Case Study | Digitech Web`,
+    description: project.description,
+    url: `https://www.digitechweb.online/realisations/${slug}`,
+    image: project.poster || (project.images && project.images[0]),
+    creator: {
+      '@type': 'Organization',
+      name: 'Digitech Web',
+      url: 'https://www.digitechweb.online',
+    },
+    ...(project.url ? { sameAs: project.url, mainEntityOfPage: project.url } : {}),
+  };
 
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <CaseStudyView project={project} />
+    </>
+  );
+}
