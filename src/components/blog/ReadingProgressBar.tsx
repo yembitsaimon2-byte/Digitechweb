@@ -41,7 +41,7 @@ export default function ReadingProgressBar() {
         style={{
           height: '100%',
           width: `${progress}%`,
-          backgroundColor: 'var(--color-accent, #39e58c)',
+          backgroundColor: 'var(--color-accent, #C8F04A)',
           transition: 'width 0.1s ease-out',
         }}
       />

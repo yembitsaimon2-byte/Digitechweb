@@ -86,7 +86,7 @@ export default function TableOfContents({ headings }: TableOfContentsProps) {
               width: '6px',
               height: '6px',
               borderRadius: '50%',
-              backgroundColor: 'var(--color-accent, #39e58c)',
+              backgroundColor: 'var(--color-accent, #C8F04A)',
             }}
           />
           <h2
@@ -102,6 +102,17 @@ export default function TableOfContents({ headings }: TableOfContentsProps) {
           >
             Sommaire
           </h2>
+          <span
+            style={{
+              fontSize: '0.75rem',
+              color: 'var(--color-cream-muted, #737373)',
+              backgroundColor: 'rgba(255, 255, 255, 0.05)',
+              padding: '0.15rem 0.5rem',
+              borderRadius: '9999px',
+            }}
+          >
+            {headings.length}
+          </span>
         </div>
 
         {/* Toggle chevron (visible on mobile) */}
@@ -148,12 +159,12 @@ export default function TableOfContents({ headings }: TableOfContentsProps) {
                 onClick={(e) => scrollToHeading(e, heading.id)}
                 style={{
                   color: isActive
-                    ? 'var(--color-accent, #39e58c)'
+                    ? 'var(--color-accent, #C8F04A)'
                     : 'var(--color-cream-dim, #a3a3a3)',
                   textDecoration: 'none',
                   display: 'inline-block',
                   transition: 'color 0.2s ease, transform 0.2s ease',
-                  fontWeight: isActive ? 500 : 400,
+                  fontWeight: isActive ? 600 : 400,
                 }}
                 className="hover:text-[var(--color-cream)] hover:translate-x-0.5"
               >

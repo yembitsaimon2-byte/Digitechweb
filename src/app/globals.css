@@ -638,6 +638,7 @@ input, textarea, select {
 .blog-prose p {
   margin-bottom: 1.75rem;
   color: #d1cdc7;
+  text-wrap: pretty;
 }
 
 .blog-prose strong {
@@ -655,6 +656,7 @@ input, textarea, select {
   margin-bottom: 1.25rem;
   padding-top: 0.75rem;
   scroll-margin-top: 100px;
+  text-wrap: balance;
 }
 
 .blog-prose h3 {
@@ -666,6 +668,7 @@ input, textarea, select {
   margin-top: 2.25rem;
   margin-bottom: 1rem;
   scroll-margin-top: 100px;
+  text-wrap: balance;
 }
 
 .blog-prose ul,
@@ -713,6 +716,12 @@ input, textarea, select {
   padding: 0.2rem 0.4rem;
   border-radius: 4px;
   border: 1px solid var(--color-border);
+}
+
+.blog-prose hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 3.5rem 0 2.5rem 0;
 }
 
 

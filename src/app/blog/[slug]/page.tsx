@@ -12,7 +12,9 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  const posts = getAllPosts(true);
+  const posts = getAllPosts(
+    process.env.NODE_ENV !== 'production' || process.env.BLOG_PREVIEW === 'true'
+  );
   return posts.map((post) => ({ slug: post.slug }));
 }
 
@@ -44,6 +46,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const url = `https://www.digitechweb.online/blog/${post.slug}`;
+  const isContain = post.coverFit === 'contain';
+  const ogImageUrl = isContain
+    ? `https://www.digitechweb.online${post.coverImage}`
+    : `/blog/${post.slug}/opengraph-image`;
+  const ogImageWidth = isContain ? 1600 : 1200;
+  const ogImageHeight = isContain ? 800 : 630;
 
   return {
     title,
@@ -64,10 +72,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       tags: post.tags,
       images: [
         {
-          url: `/blog/${post.slug}/opengraph-image`,
-          width: 1200,
-          height: 630,
-          alt: post.title,
+          url: ogImageUrl,
+          width: ogImageWidth,
+          height: ogImageHeight,
+          alt: post.coverAlt || post.title,
         },
       ],
     },
@@ -75,14 +83,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       card: 'summary_large_image',
       title: post.title,
       description: post.description,
-      images: [`/blog/${post.slug}/opengraph-image`],
+      images: [ogImageUrl],
     },
   };
 }
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
-  const post = getPostBySlug(slug, process.env.NODE_ENV !== 'production');
+  const post = getPostBySlug(
+    slug,
+    process.env.NODE_ENV !== 'production' || process.env.BLOG_PREVIEW === 'true'
+  );
 
   if (!post) {
     notFound();
@@ -378,6 +389,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
           {/* Image de couverture */}
           <div
+            className="flex items-center justify-center"
             style={{
               position: 'relative',
               width: '100%',
@@ -387,7 +399,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               overflow: 'hidden',
               marginBottom: '3.5rem',
               border: '1px solid var(--color-border)',
-              backgroundColor: 'var(--color-surface)',
+              backgroundColor: post.coverFit === 'contain' ? '#FFFFFF' : 'var(--color-surface)',
             }}
           >
             <Image
@@ -396,7 +408,10 @@ export default async function BlogPostPage({ params }: PageProps) {
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 1000px"
-              style={{ objectFit: 'cover' }}
+              style={{
+                objectFit: post.coverFit === 'contain' ? 'contain' : 'cover',
+                padding: post.coverFit === 'contain' ? 'clamp(1rem, 3.5vw, 2.5rem)' : undefined,
+              }}
             />
           </div>
 
@@ -621,10 +636,38 @@ export default async function BlogPostPage({ params }: PageProps) {
                       backgroundColor: 'var(--color-surface)',
                       border: '1px solid var(--color-border)',
                       borderRadius: '8px',
-                      padding: '1.5rem',
+                      padding: '1.25rem',
                       transition: 'border-color 0.25s ease',
+                      overflow: 'hidden',
                     }}
                   >
+                    {/* Miniature */}
+                    <div
+                      className="flex items-center justify-center"
+                      style={{
+                        position: 'relative',
+                        width: '100%',
+                        aspectRatio: '16 / 9',
+                        borderRadius: '6px',
+                        overflow: 'hidden',
+                        marginBottom: '1rem',
+                        backgroundColor: related.coverFit === 'contain' ? '#FFFFFF' : 'var(--color-surface-hover, #1a1a1a)',
+                      }}
+                    >
+                      <Image
+                        src={related.coverImage}
+                        alt={related.coverAlt || related.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 450px"
+                        style={{
+                          objectFit: related.coverFit === 'contain' ? 'contain' : 'cover',
+                          padding: related.coverFit === 'contain' ? '0.75rem' : undefined,
+                          transition: 'transform 0.3s ease',
+                        }}
+                        className={related.coverFit === 'contain' ? '' : 'group-hover:scale-105'}
+                      />
+                    </div>
+
                     <span
                       style={{
                         fontSize: '0.75rem',

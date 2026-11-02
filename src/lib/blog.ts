@@ -25,6 +25,7 @@ export interface BlogPostMeta {
   tags: string[];
   coverImage: string;
   coverAlt: string;
+  coverFit?: 'contain' | 'cover';
   status: 'draft' | 'published';
   readingTime: number; // minutes
 }
@@ -109,13 +110,23 @@ export function extractFaqs(content: string): FaqItem[] {
  * Convertit le markdown brut en HTML enrichi avec IDs sur les H2 et H3.
  */
 export function renderMarkdownToHtml(markdown: string): string {
-  // Configurer un renderer personnalisé pour injecter les IDs slugifiés
+  // Configurer un renderer personnalisé pour injecter les IDs slugifiés et sécuriser les liens externes
   const renderer = new marked.Renderer();
 
   renderer.heading = ({ text, depth }: { text: string; depth: number }) => {
     const plainText = text.replace(/<[^>]*>/g, '').replace(/[*_`]/g, '');
     const id = slugify(plainText);
     return `<h${depth} id="${id}">${text}</h${depth}>\n`;
+  };
+
+  renderer.link = ({ href, title, text }: { href: string; title?: string | null; text: string }) => {
+    const isExternal =
+      href &&
+      (href.startsWith('http://') || href.startsWith('https://')) &&
+      !href.includes('digitechweb.online');
+    const titleAttr = title ? ` title="${title}"` : '';
+    const externalAttrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+    return `<a href="${href}"${titleAttr}${externalAttrs}>${text}</a>`;
   };
 
   return marked.parse(markdown, { renderer, gfm: true, breaks: true }) as string;
@@ -125,7 +136,9 @@ export function renderMarkdownToHtml(markdown: string): string {
  * Récupère tous les articles de blog.
  * Par défaut en production, filtre les brouillons. En dev, les inclut pour prévisualisation.
  */
-export function getAllPosts(includeDrafts = process.env.NODE_ENV !== 'production'): BlogPostMeta[] {
+export function getAllPosts(
+  includeDrafts = process.env.NODE_ENV !== 'production' || process.env.BLOG_PREVIEW === 'true'
+): BlogPostMeta[] {
   if (!fs.existsSync(BLOG_DIR)) return [];
 
   const files = fs.readdirSync(BLOG_DIR).filter((f) => f.endsWith('.mdx') || f.endsWith('.md'));
@@ -155,6 +168,7 @@ export function getAllPosts(includeDrafts = process.env.NODE_ENV !== 'production
       tags: Array.isArray(data.tags) ? data.tags : [],
       coverImage: data.coverImage || '/images/og-image.jpg',
       coverAlt: data.coverAlt || data.title || '',
+      coverFit: data.coverFit === 'contain' ? 'contain' : 'cover',
       status,
       readingTime,
     });
@@ -169,7 +183,7 @@ export function getAllPosts(includeDrafts = process.env.NODE_ENV !== 'production
  */
 export function getPostBySlug(
   slug: string,
-  includeDrafts = process.env.NODE_ENV !== 'production'
+  includeDrafts = process.env.NODE_ENV !== 'production' || process.env.BLOG_PREVIEW === 'true'
 ): BlogPost | null {
   if (!fs.existsSync(BLOG_DIR)) return null;
 
@@ -204,6 +218,7 @@ export function getPostBySlug(
       tags: Array.isArray(data.tags) ? data.tags : [],
       coverImage: data.coverImage || '/images/og-image.jpg',
       coverAlt: data.coverAlt || data.title || '',
+      coverFit: data.coverFit === 'contain' ? 'contain' : 'cover',
       status,
       readingTime,
       content,
@@ -223,7 +238,7 @@ export function getRelatedPosts(
   currentSlug: string,
   category: string,
   limit = 2,
-  includeDrafts = process.env.NODE_ENV !== 'production'
+  includeDrafts = process.env.NODE_ENV !== 'production' || process.env.BLOG_PREVIEW === 'true'
 ): BlogPostMeta[] {
   const all = getAllPosts(includeDrafts);
   const filtered = all.filter((p) => p.slug !== currentSlug);

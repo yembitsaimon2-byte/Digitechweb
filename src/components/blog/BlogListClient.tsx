@@ -104,11 +104,11 @@ export default function BlogListClient({ initialPosts }: BlogListClientProps) {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
               {/* Image container */}
               <div
-                className="lg:col-span-7 relative overflow-hidden"
+                className="lg:col-span-7 relative overflow-hidden flex items-center justify-center"
                 style={{
                   minHeight: '280px',
                   maxHeight: '440px',
-                  backgroundColor: 'var(--color-surface-hover, #1a1a1a)',
+                  backgroundColor: featuredPost.coverFit === 'contain' ? '#FFFFFF' : 'var(--color-surface-hover, #1a1a1a)',
                 }}
               >
                 <Image
@@ -118,10 +118,11 @@ export default function BlogListClient({ initialPosts }: BlogListClientProps) {
                   sizes="(max-width: 1024px) 100vw, 60vw"
                   priority
                   style={{
-                    objectFit: 'cover',
+                    objectFit: featuredPost.coverFit === 'contain' ? 'contain' : 'cover',
+                    padding: featuredPost.coverFit === 'contain' ? 'clamp(1rem, 2.5vw, 2rem)' : undefined,
                     transition: 'transform 0.5s ease',
                   }}
-                  className="group-hover:scale-105"
+                  className={featuredPost.coverFit === 'contain' ? '' : 'group-hover:scale-105'}
                 />
                 {featuredPost.status === 'draft' && (
                   <span
@@ -166,7 +167,7 @@ export default function BlogListClient({ initialPosts }: BlogListClientProps) {
                         fontWeight: 600,
                         textTransform: 'uppercase',
                         letterSpacing: '0.08em',
-                        color: 'var(--color-accent, #39e58c)',
+                        color: 'var(--color-accent, #C8F04A)',
                       }}
                     >
                       {featuredPost.category}
@@ -256,12 +257,13 @@ export default function BlogListClient({ initialPosts }: BlogListClientProps) {
             >
               {/* Image */}
               <div
+                className="flex items-center justify-center"
                 style={{
                   position: 'relative',
                   width: '100%',
                   aspectRatio: '16 / 10',
                   overflow: 'hidden',
-                  backgroundColor: 'var(--color-surface-hover, #1a1a1a)',
+                  backgroundColor: post.coverFit === 'contain' ? '#FFFFFF' : 'var(--color-surface-hover, #1a1a1a)',
                 }}
               >
                 <Image
@@ -270,10 +272,11 @@ export default function BlogListClient({ initialPosts }: BlogListClientProps) {
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   style={{
-                    objectFit: 'cover',
+                    objectFit: post.coverFit === 'contain' ? 'contain' : 'cover',
+                    padding: post.coverFit === 'contain' ? 'clamp(0.75rem, 2vw, 1.25rem)' : undefined,
                     transition: 'transform 0.5s ease',
                   }}
-                  className="group-hover:scale-105"
+                  className={post.coverFit === 'contain' ? '' : 'group-hover:scale-105'}
                 />
                 {post.status === 'draft' && (
                   <span
@@ -313,7 +316,7 @@ export default function BlogListClient({ initialPosts }: BlogListClientProps) {
                       fontWeight: 600,
                       textTransform: 'uppercase',
                       letterSpacing: '0.08em',
-                      color: 'var(--color-accent, #39e58c)',
+                      color: 'var(--color-accent, #C8F04A)',
                       display: 'block',
                       marginBottom: '0.6rem',
                     }}
