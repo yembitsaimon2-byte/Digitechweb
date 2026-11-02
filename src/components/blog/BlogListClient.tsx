@@ -177,7 +177,7 @@ export default function BlogListClient({ initialPosts }: BlogListClientProps) {
                       style={{
                         fontFamily: 'var(--font-body)',
                         fontSize: '0.75rem',
-                        color: 'var(--color-cream-muted, #737373)',
+                        color: 'var(--color-cream-dim, #a8a29e)',
                       }}
                     >
                       À la une
@@ -224,7 +224,7 @@ export default function BlogListClient({ initialPosts }: BlogListClientProps) {
                     paddingTop: '1.25rem',
                     borderTop: '1px solid var(--color-border, #262626)',
                     fontSize: '0.8rem',
-                    color: 'var(--color-cream-muted, #737373)',
+                    color: 'var(--color-cream-dim, #a8a29e)',
                   }}
                 >
                   <span>{formatDate(featuredPost.date)}</span>
@@ -364,7 +364,7 @@ export default function BlogListClient({ initialPosts }: BlogListClientProps) {
                     paddingTop: '1rem',
                     borderTop: '1px solid var(--color-border, #262626)',
                     fontSize: '0.75rem',
-                    color: 'var(--color-cream-muted, #737373)',
+                    color: 'var(--color-cream-dim, #a8a29e)',
                   }}
                 >
                   <span>{formatDate(post.date)}</span>

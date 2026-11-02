@@ -268,7 +268,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               alignItems: 'center',
               gap: '0.5rem',
               fontSize: '0.825rem',
-              color: 'var(--color-cream-muted, #737373)',
+              color: 'var(--color-cream-dim, #a8a29e)',
               marginBottom: '2rem',
               flexWrap: 'wrap',
             }}
@@ -358,7 +358,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <span style={{ color: 'var(--color-cream-muted)' }}>Par</span>
+                <span style={{ color: 'var(--color-cream-dim, #a8a29e)' }}>Par</span>
                 <span style={{ color: 'var(--color-cream)', fontWeight: 500 }}>
                   {post.author}
                 </span>
@@ -369,7 +369,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               <div>
                 <span>Publié le {formatDate(post.date)}</span>
                 {post.updated && post.updated !== post.date && (
-                  <span style={{ marginLeft: '0.5rem', color: 'var(--color-cream-muted)' }}>
+                  <span style={{ marginLeft: '0.5rem', color: 'var(--color-cream-dim, #a8a29e)' }}>
                     (mis à jour le {formatDate(post.updated)})
                   </span>
                 )}

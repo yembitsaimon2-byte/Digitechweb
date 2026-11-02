@@ -67,17 +67,17 @@ export default function TableOfContents({ headings }: TableOfContentsProps) {
       }}
     >
       {/* Mobile toggle header */}
-      <div
-        className="flex items-center justify-between cursor-pointer md:cursor-default"
+      <button
+        type="button"
+        className="w-full flex items-center justify-between cursor-pointer md:cursor-default"
         onClick={() => setIsOpen(!isOpen)}
-        role="button"
-        tabIndex={0}
         aria-expanded={isOpen}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            setIsOpen(!isOpen);
-          }
+        style={{
+          background: 'none',
+          border: 'none',
+          padding: 0,
+          color: 'inherit',
+          textAlign: 'left',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
@@ -105,8 +105,8 @@ export default function TableOfContents({ headings }: TableOfContentsProps) {
           <span
             style={{
               fontSize: '0.75rem',
-              color: 'var(--color-cream-muted, #737373)',
-              backgroundColor: 'rgba(255, 255, 255, 0.05)',
+              color: 'var(--color-cream-dim, #a8a29e)',
+              backgroundColor: 'rgba(255, 255, 255, 0.08)',
               padding: '0.15rem 0.5rem',
               borderRadius: '9999px',
             }}
@@ -117,15 +117,16 @@ export default function TableOfContents({ headings }: TableOfContentsProps) {
 
         {/* Toggle chevron (visible on mobile) */}
         <span
-          className="md:hidden text-xs text-neutral-400"
+          className="md:hidden text-xs text-neutral-300"
           style={{
             transform: isOpen ? 'rotate(180deg)' : 'none',
             transition: 'transform 0.25s ease',
           }}
+          aria-hidden="true"
         >
           ▼
         </span>
-      </div>
+      </button>
 
       {/* Heading list */}
       <ul
