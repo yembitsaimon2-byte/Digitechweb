@@ -122,7 +122,7 @@ export const OFFERS_CONFIG = {
       },
       deliveryTime: 'Livré en 2 à 3 semaines',
       features: [
-        'Design sur mesure, à l’image de votre marque',
+        "Design sur mesure, à l'image de votre marque",
         'Parfait sur téléphone, tablette et ordinateur',
         'Bouton WhatsApp et formulaire de contact',
         'Référencement Google de base',
@@ -151,7 +151,7 @@ export const OFFERS_CONFIG = {
         'Catalogue avec photos, prix et stock',
         'Commandes reçues en temps réel sur votre téléphone',
         'Paiement à la livraison ou Mobile Money',
-        'Espace d’administration simple à utiliser',
+        "Espace d'administration simple à utiliser",
       ],
       ctaText: 'Je lance ma boutique',
       whatsappMessage: WHATSAPP_MESSAGES.formuleBoutique,
@@ -173,7 +173,7 @@ export const OFFERS_CONFIG = {
       features: [
         'Analyse de votre fonctionnement actuel',
         'Tableau de bord et statistiques',
-        'Comptes utilisateurs et droits d’accès',
+        "Comptes utilisateurs et droits d'accès",
         'Accompagnement après la mise en ligne',
       ],
       ctaText: 'Parlons de mon projet',
@@ -207,7 +207,7 @@ export const GUARANTEES_CONFIG = {
     {
       id: 'retouches',
       title: '2 séries de retouches incluses',
-      description: 'On ajuste jusqu’à ce que ce soit juste.',
+      description: "On ajuste jusqu'à ce que ce soit juste.",
       icon: 'refresh',
     },
     {

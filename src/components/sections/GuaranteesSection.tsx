@@ -114,7 +114,7 @@ export default function GuaranteesSection() {
     <section
       ref={sectionRef}
       id="engagements"
-      aria-label="Nos engagements et garanties"
+      aria-label="Nos engagements"
       style={{
         paddingBottom: 'var(--section-md)',
         paddingTop: '0',
