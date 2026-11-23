@@ -6,6 +6,7 @@ import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Providers from '@/components/layout/Providers';
 import CustomCursor from '@/components/ui/CustomCursor';
+import FloatingWhatsApp from '@/components/ui/FloatingWhatsApp';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
@@ -110,10 +111,42 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="fr"
+      data-currency="MAD"
       className={`${syne.variable} ${inter.variable}`}
       suppressHydrationWarning
     >
       <head>
+        {/* Détection immédiate de la devise sans clignotement */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){
+              try {
+                var p = new URLSearchParams(window.location.search);
+                var cur = p.get('devise');
+                if (cur) cur = cur.toUpperCase();
+                if (cur !== 'MAD' && cur !== 'FCFA' && cur !== 'EUR') {
+                  cur = null;
+                  var ck = document.cookie.split(';');
+                  for (var i = 0; i < ck.length; i++) {
+                    var c = ck[i].trim();
+                    if (c.indexOf('dw_currency=') === 0) {
+                      cur = c.substring(12).toUpperCase();
+                      break;
+                    }
+                  }
+                }
+                if (cur === 'MAD' || cur === 'FCFA' || cur === 'EUR') {
+                  document.documentElement.setAttribute('data-currency', cur);
+                  document.cookie = 'dw_currency=' + cur + '; path=/; max-age=2592000; SameSite=Lax';
+                } else {
+                  document.documentElement.setAttribute('data-currency', 'MAD');
+                }
+              } catch (e) {
+                document.documentElement.setAttribute('data-currency', 'MAD');
+              }
+            })();`,
+          }}
+        />
         <link
           rel="alternate"
           type="application/rss+xml"
@@ -152,6 +185,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </main>
           <Footer />
         </Providers>
+        <FloatingWhatsApp />
         <Analytics />
         <SpeedInsights />
       </body>
