@@ -3,6 +3,8 @@
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { gsap, ScrollTrigger } from '@/lib/gsap';
+import { getWhatsAppUrl, WHATSAPP_MESSAGES } from '@/config/offres';
+import { trackWhatsAppClick } from '@/lib/tracking';
 
 /**
  * CtaSection — Section finale avec titre immense.
@@ -121,7 +123,18 @@ export default function CtaSection() {
         </h2>
 
         {/* CTA */}
-        <div ref={ctaRef} style={{ opacity: 0 }}>
+        <div
+          ref={ctaRef}
+          className="final-ctas"
+          style={{
+            opacity: 0,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexWrap: 'wrap',
+            gap: '1rem',
+          }}
+        >
           <Link
             href="/contact"
             className="btn-primary"
@@ -129,11 +142,48 @@ export default function CtaSection() {
             magnetic-button="true"
             style={{
               fontSize: 'clamp(0.875rem, 1.5vw, 1rem)',
+              minHeight: '48px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
               padding: 'clamp(0.875rem, 2vw, 1.25rem) clamp(2rem, 4vw, 3rem)',
             }}
           >
             Démarrer un projet
           </Link>
+          <a
+            href={getWhatsAppUrl(WHATSAPP_MESSAGES.ctaFinal)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-whatsapp-outline"
+            id="final-cta-whatsapp"
+            onClick={() => trackWhatsAppClick('cta_final')}
+            style={{
+              fontSize: 'clamp(0.875rem, 1.5vw, 1rem)',
+              minHeight: '48px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: 'clamp(0.875rem, 2vw, 1.25rem) clamp(1.75rem, 3vw, 2.5rem)',
+            }}
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              style={{ flexShrink: 0 }}
+            >
+              <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+              <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+            </svg>
+            Discuter sur WhatsApp
+          </a>
         </div>
       </div>
     </section>

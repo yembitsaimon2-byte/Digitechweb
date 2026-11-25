@@ -138,6 +138,7 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  overflow-x: hidden;
 }
 
 body {
@@ -714,6 +715,83 @@ input, textarea, select {
   border-radius: 4px;
   border: 1px solid var(--color-border);
 }
+
+/* ============================================================
+   DEVISES DYNAMIQUES SANS FLICKER
+   ============================================================ */
+.price-val {
+  display: none;
+}
+
+html:not([data-currency]) .price-val[data-currency-val="MAD"],
+html[data-currency="MAD"] .price-val[data-currency-val="MAD"] {
+  display: inline;
+}
+
+html[data-currency="FCFA"] .price-val[data-currency-val="FCFA"] {
+  display: inline;
+}
+
+html[data-currency="EUR"] .price-val[data-currency-val="EUR"] {
+  display: inline;
+}
+
+/* ============================================================
+   BOUTON WHATSAPP CONTOUR (HERO & CTA FINAL)
+   ============================================================ */
+.btn-whatsapp-outline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 44px;
+  padding: 0.875rem 1.75rem;
+  background-color: transparent;
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-strong);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color var(--duration-base) var(--ease-smooth),
+              background-color var(--duration-base) var(--ease-smooth),
+              color var(--duration-base) var(--ease-smooth),
+              transform var(--duration-base) var(--ease-out-expo);
+  will-change: transform;
+}
+
+.btn-whatsapp-outline:hover {
+  border-color: rgba(200, 240, 74, 0.4);
+  background-color: rgba(200, 240, 74, 0.05);
+  color: var(--color-cream);
+  transform: scale(1.02);
+}
+
+.btn-whatsapp-outline:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 480px) {
+  .hero-ctas, .final-ctas {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+  }
+  .hero-ctas > *, .final-ctas > * {
+    width: 100% !important;
+    min-height: 48px !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+}
+
+
 
 
 

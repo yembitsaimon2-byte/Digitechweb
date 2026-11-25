@@ -3,6 +3,8 @@ import HeroSection from '@/components/sections/HeroSection';
 import IntroSection from '@/components/sections/IntroSection';
 import MotionSection from '@/components/sections/MotionSection';
 import ServicesSection from '@/components/sections/ServicesSection';
+import OffersSection from '@/components/sections/OffersSection';
+import GuaranteesSection from '@/components/sections/GuaranteesSection';
 import ProjectsSection from '@/components/sections/ProjectsSection';
 import MethodSection from '@/components/sections/MethodSection';
 import TechSection from '@/components/sections/TechSection';
@@ -68,6 +70,8 @@ export default function HomePage() {
       <IntroSection />
       <MotionSection />
       <ServicesSection />
+      <OffersSection />
+      <GuaranteesSection />
       <ProjectsSection />
       <MethodSection />
       <TechSection />
