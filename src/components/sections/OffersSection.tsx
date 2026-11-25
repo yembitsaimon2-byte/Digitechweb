@@ -260,6 +260,7 @@ export default function OffersSection() {
                       borderRadius: 'var(--radius-full)',
                       whiteSpace: 'nowrap',
                       boxShadow: '0 4px 14px rgba(0, 0, 0, 0.5)',
+                      zIndex: 2,
                     }}
                   >
                     {plan.popularBadge}
@@ -274,7 +275,10 @@ export default function OffersSection() {
                       color: 'var(--color-cream)',
                       fontSize: 'clamp(1.35rem, 1.8vw, 1.625rem)',
                       marginBottom: '0.5rem',
-                      marginTop: isPopular ? '0.5rem' : 0,
+                      marginTop: 0,
+                      minHeight: '2.25rem',
+                      display: 'flex',
+                      alignItems: 'center',
                     }}
                   >
                     {plan.name}
@@ -285,7 +289,9 @@ export default function OffersSection() {
                       lineHeight: 1.5,
                       color: 'var(--color-cream-dim)',
                       minHeight: '2.8rem',
-                      marginBottom: '1.75rem',
+                      marginBottom: '1.5rem',
+                      display: 'flex',
+                      alignItems: 'flex-start',
                     }}
                   >
                     {plan.tagline}
@@ -294,33 +300,46 @@ export default function OffersSection() {
                   {/* Bloc Prix */}
                   <div
                     style={{
-                      paddingBottom: '1.5rem',
-                      marginBottom: '1.5rem',
+                      paddingBottom: '1.25rem',
+                      marginBottom: '1.25rem',
                       borderBottom: '1px solid var(--color-border)',
                     }}
                   >
-                    {plan.startingPricePrefix && (
-                      <span
-                        className="type-caption"
-                        style={{
-                          display: 'block',
-                          color: 'var(--color-cream-muted)',
-                          marginBottom: '0.35rem',
-                          fontSize: '0.75rem',
-                        }}
-                      >
-                        {plan.startingPricePrefix}
-                      </span>
-                    )}
+                    {/* Ligne au-dessus du prix (À partir de) */}
+                    <div style={{ height: '1.25rem', marginBottom: '0.35rem', display: 'flex', alignItems: 'center' }}>
+                      {plan.startingPricePrefix ? (
+                        <span
+                          className="type-caption"
+                          style={{
+                            display: 'block',
+                            color: 'var(--color-cream-muted)',
+                            fontSize: '0.75rem',
+                          }}
+                        >
+                          {plan.startingPricePrefix}
+                        </span>
+                      ) : (
+                        <span style={{ visibility: 'hidden' }} aria-hidden="true">
+                          &nbsp;
+                        </span>
+                      )}
+                    </div>
+
                     <div
+                      className="offer-price-val"
                       style={{
-                        fontFamily: 'var(--font-display)',
-                        fontSize: 'clamp(2rem, 2.5vw, 2.5rem)',
+                        fontFamily: 'var(--font-body)',
+                        fontVariantNumeric: 'lining-nums tabular-nums',
+                        fontFeatureSettings: '"lnum" 1, "tnum" 1',
+                        fontSize: 'clamp(2rem, 2.4vw, 2.5rem)',
                         fontWeight: 700,
                         color: isPopular ? 'var(--color-accent)' : 'var(--color-cream)',
                         lineHeight: 1.1,
                         letterSpacing: '-0.02em',
-                        marginBottom: '0.75rem',
+                        height: '2.75rem',
+                        display: 'flex',
+                        alignItems: 'baseline',
+                        marginBottom: '0.35rem',
                       }}
                     >
                       {plan.isCustomQuote ? (
@@ -340,6 +359,26 @@ export default function OffersSection() {
                       )}
                     </div>
 
+                    {/* Ligne sous le prix (Devis gratuit pour carte sur mesure) */}
+                    <div style={{ height: '1.25rem', display: 'flex', alignItems: 'center' }}>
+                      {plan.quoteSubtitle ? (
+                        <span
+                          className="type-caption"
+                          style={{
+                            display: 'block',
+                            color: 'var(--color-cream-muted)',
+                            fontSize: '0.75rem',
+                          }}
+                        >
+                          {plan.quoteSubtitle}
+                        </span>
+                      ) : (
+                        <span style={{ visibility: 'hidden' }} aria-hidden="true">
+                          &nbsp;
+                        </span>
+                      )}
+                    </div>
+
                     {/* Délai de livraison */}
                     <div
                       style={{
@@ -348,6 +387,7 @@ export default function OffersSection() {
                         gap: '0.45rem',
                         fontSize: '0.875rem',
                         color: 'var(--color-cream-dim)',
+                        marginTop: '0.75rem',
                       }}
                     >
                       <svg
@@ -371,6 +411,7 @@ export default function OffersSection() {
 
                   {/* Liste des points inclus */}
                   <ul
+                    className="offer-features-list"
                     style={{
                       listStyle: 'none',
                       padding: 0,
@@ -466,7 +507,7 @@ export default function OffersSection() {
           })}
         </div>
 
-        {/* Texte de conseil sous les cartes */}
+        {/* Ligne d'information hébergement & conseil sous les cartes */}
         <div
           ref={footerRef}
           style={{
@@ -475,6 +516,21 @@ export default function OffersSection() {
             opacity: 0,
           }}
         >
+          {/* Note discrète hébergement, domaine & maintenance */}
+          {OFFERS_CONFIG.hostingNote && (
+            <p
+              style={{
+                fontFamily: 'var(--font-body)',
+                fontSize: '0.875rem',
+                color: 'var(--color-cream-muted)',
+                marginBottom: '0.75rem',
+                lineHeight: 1.5,
+              }}
+            >
+              {OFFERS_CONFIG.hostingNote}
+            </p>
+          )}
+
           <p
             style={{
               fontSize: 'clamp(0.9375rem, 1.1vw, 1.05rem)',
@@ -506,11 +562,14 @@ export default function OffersSection() {
           .offers-grid {
             grid-template-columns: repeat(3, 1fr) !important;
           }
-          .offer-card-popular {
-            transform: translateY(-8px);
+          .offer-features-list {
+            min-height: 14rem !important;
+          }
+          .offer-card {
+            height: 100% !important;
           }
           .offer-card-popular:hover {
-            transform: translateY(-12px);
+            transform: translateY(-4px) !important;
           }
         }
       `}</style>

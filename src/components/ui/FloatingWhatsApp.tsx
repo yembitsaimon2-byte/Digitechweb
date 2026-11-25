@@ -65,21 +65,15 @@ export default function FloatingWhatsApp() {
         aria-label="Discuter sur WhatsApp"
         onClick={() => trackWhatsAppClick('flottant')}
         id="floating-whatsapp-btn"
+        className="floating-whatsapp-btn"
         style={{
           position: 'fixed',
-          right: 'clamp(1.25rem, 3vw, 2rem)',
-          bottom: `calc(clamp(1.25rem, 3vw, 2rem) + env(safe-area-inset-bottom, 0px) + ${footerOffset}px)`,
-          width: '56px',
-          height: '56px',
-          minWidth: '56px',
-          minHeight: '56px',
           borderRadius: '50%',
           backgroundColor: '#25D366',
           color: '#FFFFFF',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          boxShadow: '0 8px 28px rgba(0, 0, 0, 0.45)',
           zIndex: 45,
           cursor: 'pointer',
           textDecoration: 'none',
@@ -113,6 +107,30 @@ export default function FloatingWhatsApp() {
           <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
         </svg>
       </a>
+
+      <style>{`
+        .floating-whatsapp-btn {
+          width: 56px;
+          height: 56px;
+          min-width: 56px;
+          min-height: 56px;
+          right: clamp(1.25rem, 3vw, 2rem);
+          bottom: calc(clamp(1.25rem, 3vw, 2rem) + env(safe-area-inset-bottom, 0px) + ${footerOffset}px);
+          box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+        }
+
+        @media (min-width: 1024px) {
+          .floating-whatsapp-btn {
+            width: 52px !important;
+            height: 52px !important;
+            min-width: 52px !important;
+            min-height: 52px !important;
+            right: 24px !important;
+            bottom: calc(24px + env(safe-area-inset-bottom, 0px) + ${footerOffset}px) !important;
+            box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55), 0 4px 12px rgba(0, 0, 0, 0.35) !important;
+          }
+        }
+      `}</style>
     </aside>
   );
 }

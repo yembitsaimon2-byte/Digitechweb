@@ -88,6 +88,7 @@ export interface OfferPlan {
   isPopular?: boolean;
   popularBadge?: string;
   startingPricePrefix?: string;
+  quoteSubtitle?: string;
   isCustomQuote?: boolean;
   prices: Record<CurrencyCode, string>;
   deliveryTime: string;
@@ -104,10 +105,10 @@ export const OFFERS_CONFIG = {
   title: 'Un projet clair, un prix clair.',
   subtitle:
     'Choisissez votre point de départ. Après un premier échange, vous recevez un devis précis, sans surprise.',
+  hostingNote:
+    'Hébergement, nom de domaine et maintenance : expliqués et chiffrés avant de commencer.',
   adviceText:
     'Vous ne savez pas quelle formule choisir ? Écrivez-nous, on vous conseille gratuitement.',
-  // Note de bas de page (commentée par défaut selon consigne) :
-  // footnote: 'Paiement en plusieurs fois possible. Hébergement et nom de domaine expliqués avant de commencer.',
   plans: [
     {
       id: 'vitrine',
@@ -161,8 +162,9 @@ export const OFFERS_CONFIG = {
     },
     {
       id: 'sur_mesure',
-      name: 'Logiciel & application sur mesure',
+      name: 'Logiciel sur mesure',
       tagline: 'Gagnez des heures chaque semaine avec un outil fait pour vous.',
+      quoteSubtitle: 'Devis gratuit',
       isCustomQuote: true,
       prices: {
         MAD: 'Sur devis',
