@@ -209,12 +209,12 @@ export default function GuaranteesSection() {
       </div>
 
       <style>{`
-        @media (min-width: 1024px) {
+        @media (min-width: 1100px) {
           .guarantees-grid {
             grid-template-columns: repeat(4, 1fr) !important;
           }
         }
-        @media (max-width: 480px) {
+        @media (max-width: 340px) {
           .guarantees-grid {
             grid-template-columns: 1fr !important;
           }

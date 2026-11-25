@@ -211,9 +211,10 @@ export default function OffersSection() {
           className="offers-grid"
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+            gridTemplateColumns: '1fr',
             gap: 'clamp(1.5rem, 2.5vw, 2rem)',
             alignItems: 'stretch',
+            width: '100%',
           }}
         >
           {OFFERS_CONFIG.plans.map((plan) => {
@@ -230,7 +231,7 @@ export default function OffersSection() {
                     ? '1.5px solid var(--color-accent)'
                     : '1px solid var(--color-border)',
                   borderRadius: 'var(--radius-xl)',
-                  padding: 'clamp(1.75rem, 3vw, 2.5rem)',
+                  padding: 'clamp(1.5rem, 3vw, 2.25rem)',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
@@ -240,6 +241,9 @@ export default function OffersSection() {
                     : 'var(--shadow-md)',
                   opacity: 0,
                   transition: 'border-color 0.3s ease, transform 0.3s ease',
+                  maxWidth: '560px',
+                  marginInline: 'auto',
+                  width: '100%',
                 }}
               >
                 {/* Badge Recommandée pour la boutique */}
@@ -252,11 +256,11 @@ export default function OffersSection() {
                       transform: 'translateX(-50%)',
                       backgroundColor: 'var(--color-accent)',
                       color: 'var(--color-black)',
-                      fontSize: '0.75rem',
+                      fontSize: '0.875rem',
                       fontWeight: 700,
                       letterSpacing: 'var(--tracking-wider)',
                       textTransform: 'uppercase',
-                      padding: '0.3rem 1rem',
+                      padding: '0.35rem 1.15rem',
                       borderRadius: 'var(--radius-full)',
                       whiteSpace: 'nowrap',
                       boxShadow: '0 4px 14px rgba(0, 0, 0, 0.5)',
@@ -270,13 +274,12 @@ export default function OffersSection() {
                 <div>
                   {/* Titre & Accroche */}
                   <h3
-                    className="type-h3"
+                    className="type-h3 offer-title"
                     style={{
                       color: 'var(--color-cream)',
                       fontSize: 'clamp(1.35rem, 1.8vw, 1.625rem)',
                       marginBottom: '0.5rem',
                       marginTop: 0,
-                      minHeight: '2.25rem',
                       display: 'flex',
                       alignItems: 'center',
                     }}
@@ -284,11 +287,11 @@ export default function OffersSection() {
                     {plan.name}
                   </h3>
                   <p
+                    className="offer-tagline"
                     style={{
                       fontSize: '0.9375rem',
                       lineHeight: 1.5,
                       color: 'var(--color-cream-dim)',
-                      minHeight: '2.8rem',
                       marginBottom: '1.5rem',
                       display: 'flex',
                       alignItems: 'flex-start',
@@ -313,7 +316,7 @@ export default function OffersSection() {
                           style={{
                             display: 'block',
                             color: 'var(--color-cream-muted)',
-                            fontSize: '0.75rem',
+                            fontSize: '0.875rem',
                           }}
                         >
                           {plan.startingPricePrefix}
@@ -331,7 +334,7 @@ export default function OffersSection() {
                         fontFamily: 'var(--font-body)',
                         fontVariantNumeric: 'lining-nums tabular-nums',
                         fontFeatureSettings: '"lnum" 1, "tnum" 1',
-                        fontSize: 'clamp(2rem, 2.4vw, 2.5rem)',
+                        fontSize: 'clamp(1.75rem, 2.4vw, 2.5rem)',
                         fontWeight: 700,
                         color: isPopular ? 'var(--color-accent)' : 'var(--color-cream)',
                         lineHeight: 1.1,
@@ -367,7 +370,7 @@ export default function OffersSection() {
                           style={{
                             display: 'block',
                             color: 'var(--color-cream-muted)',
-                            fontSize: '0.75rem',
+                            fontSize: '0.875rem',
                           }}
                         >
                           {plan.quoteSubtitle}
@@ -415,7 +418,7 @@ export default function OffersSection() {
                     style={{
                       listStyle: 'none',
                       padding: 0,
-                      margin: '0 0 2.25rem 0',
+                      margin: '0 0 1.5rem 0',
                       display: 'flex',
                       flexDirection: 'column',
                       gap: '0.875rem',
@@ -482,6 +485,11 @@ export default function OffersSection() {
                         fontSize: '0.875rem',
                         color: 'var(--color-cream-dim)',
                         textDecoration: 'none',
+                        minHeight: '44px',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        padding: '0.5rem 1rem',
                       }}
                     >
                       <span>{plan.exampleLabel}</span>
@@ -558,15 +566,37 @@ export default function OffersSection() {
       </div>
 
       <style>{`
-        @media (min-width: 1024px) {
+        /* Sur mobile et tablette (< 1100px) : 1 seule colonne centrée, hauteurs fluides naturelles */
+        .offer-title {
+          min-height: auto;
+        }
+        .offer-tagline {
+          min-height: auto;
+        }
+        .offer-features-list {
+          min-height: auto;
+          margin-bottom: 1.5rem !important;
+        }
+
+        /* Sur grand écran (≥ 1100px) : 3 colonnes de front, hauteurs calibrées pour alignement parfait */
+        @media (min-width: 1100px) {
           .offers-grid {
             grid-template-columns: repeat(3, 1fr) !important;
           }
+          .offer-card {
+            max-width: 100% !important;
+            margin-inline: 0 !important;
+            height: 100% !important;
+          }
+          .offer-title {
+            min-height: 2.25rem !important;
+          }
+          .offer-tagline {
+            min-height: 2.8rem !important;
+          }
           .offer-features-list {
             min-height: 14rem !important;
-          }
-          .offer-card {
-            height: 100% !important;
+            margin-bottom: 2.25rem !important;
           }
           .offer-card-popular:hover {
             transform: translateY(-4px) !important;

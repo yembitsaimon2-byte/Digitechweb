@@ -37,7 +37,9 @@ export default function FloatingWhatsApp() {
         // Si le haut du footer entre dans l'écran
         if (footerRect.top < windowHeight) {
           const overlap = windowHeight - footerRect.top;
-          setFooterOffset(Math.max(0, overlap));
+          const maxAllowedOffset = windowHeight - 160;
+          const targetOffset = Math.min(footerRect.height, Math.max(0, overlap + 16));
+          setFooterOffset(Math.min(maxAllowedOffset, targetOffset));
         } else {
           setFooterOffset(0);
         }
@@ -128,6 +130,17 @@ export default function FloatingWhatsApp() {
             right: 24px !important;
             bottom: calc(24px + env(safe-area-inset-bottom, 0px) + ${footerOffset}px) !important;
             box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55), 0 4px 12px rgba(0, 0, 0, 0.35) !important;
+          }
+        }
+
+        @media (max-height: 480px) and (orientation: landscape) {
+          .floating-whatsapp-btn {
+            width: 44px !important;
+            height: 44px !important;
+            min-width: 44px !important;
+            min-height: 44px !important;
+            right: 16px !important;
+            bottom: calc(12px + env(safe-area-inset-bottom, 0px) + ${footerOffset}px) !important;
           }
         }
       `}</style>

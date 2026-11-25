@@ -777,6 +777,21 @@ html[data-currency="EUR"] .price-val[data-currency-val="EUR"] {
   transform: scale(0.98);
 }
 
+@media (max-width: 480px) {
+  .hero-ctas, .final-ctas {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+  }
+  .hero-ctas > *, .final-ctas > * {
+    width: 100% !important;
+    min-height: 48px !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+}
+
+
 
 
 

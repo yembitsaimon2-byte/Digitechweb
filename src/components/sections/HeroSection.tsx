@@ -249,6 +249,7 @@ export default function HeroSection() {
             {/* CTAs */}
             <div
               ref={ctasRef}
+              className="hero-ctas"
               style={{
                 display: 'flex',
                 flexWrap: 'wrap',
@@ -256,7 +257,17 @@ export default function HeroSection() {
                 opacity: 0,
               }}
             >
-              <Link href="/contact" className="btn-primary" id="hero-cta-primary">
+              <Link
+                href="/contact"
+                className="btn-primary"
+                id="hero-cta-primary"
+                style={{
+                  minHeight: '48px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
                 Démarrer un projet
               </Link>
               <a
@@ -266,6 +277,12 @@ export default function HeroSection() {
                 className="btn-whatsapp-outline"
                 id="hero-cta-whatsapp"
                 onClick={() => trackWhatsAppClick('hero')}
+                style={{
+                  minHeight: '48px',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
               >
                 <svg
                   width="18"

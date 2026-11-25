@@ -125,6 +125,7 @@ export default function CtaSection() {
         {/* CTA */}
         <div
           ref={ctaRef}
+          className="final-ctas"
           style={{
             opacity: 0,
             display: 'flex',
@@ -141,6 +142,10 @@ export default function CtaSection() {
             magnetic-button="true"
             style={{
               fontSize: 'clamp(0.875rem, 1.5vw, 1rem)',
+              minHeight: '48px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
               padding: 'clamp(0.875rem, 2vw, 1.25rem) clamp(2rem, 4vw, 3rem)',
             }}
           >
@@ -155,6 +160,10 @@ export default function CtaSection() {
             onClick={() => trackWhatsAppClick('cta_final')}
             style={{
               fontSize: 'clamp(0.875rem, 1.5vw, 1rem)',
+              minHeight: '48px',
+              display: 'inline-flex',
+              alignItems: 'center',
+              justifyContent: 'center',
               padding: 'clamp(0.875rem, 2vw, 1.25rem) clamp(1.75rem, 3vw, 2.5rem)',
             }}
           >
