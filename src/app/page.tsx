@@ -70,9 +70,9 @@ export default function HomePage() {
       <IntroSection />
       <MotionSection />
       <ServicesSection />
+      <ProjectsSection />
       <OffersSection />
       <GuaranteesSection />
-      <ProjectsSection />
       <MethodSection />
       <TechSection />
       <AboutSection />
