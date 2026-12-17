@@ -195,6 +195,42 @@ export const MOTION_VIDEOS: MotionVideo[] = [
 
 export const PROJECTS: Project[] = [
   {
+    id: 'project-05',
+    number: '05',
+    title: 'Ambrosíe – Atelier Manga',
+    category: 'Site e-commerce',
+    location: 'Libreville, Gabon',
+    year: '2026',
+    description:
+      'Boutique en ligne premium pour une parfumerie de Libreville : catalogue de parfums par univers, commande en quelques clics, livraison par zone et confirmation directe sur WhatsApp.',
+    slug: 'ambrosie',
+    video: '/videos/ambrosie.mp4',
+    videoOrientation: 'vertical',
+    videoAlt: 'Démonstration du site e-commerce Ambrosíe – Atelier Manga sur mobile',
+    poster: '/videos/ambrosie-poster.jpg',
+    posterWebp: '/videos/ambrosie-poster.webp',
+    posterAvif: '/videos/ambrosie-poster.avif',
+    images: [],
+    url: 'https://www.ambrosieparfumerie.online',
+    highlights: [
+      'Catalogue par univers : Créations Ambrosíe, Niche & Orientaux, Grands classiques',
+      'Commande guidée avec confirmation WhatsApp en un clic',
+      'Livraison par zone : Libreville, Akanda, Owendo et autres villes',
+      'Promotions de 5 à 40 %',
+      'Espace administrateur : commandes, stock, produits',
+      'Notification email automatique à chaque commande',
+      'Design noir et or, pensé mobile d\'abord',
+      'Référencement Google : sitemap, données structurées, fiche Google',
+    ],
+    technologies: [
+      'Next.js',
+      'Supabase',
+      'Vercel',
+      'Resend',
+    ],
+    status: 'published',
+  },
+  {
     id: 'project-01',
     number: '01',
     title: 'SUSHI SENSATION',

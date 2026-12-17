@@ -242,7 +242,7 @@ function ProjectCard({ project, index }: ProjectCardProps) {
             position: 'relative',
             width: '100%',
           }}
-          className="project-card-visual"
+          className={`project-card-visual${project.videoOrientation === 'vertical' ? ' project-card-visual--vertical' : ''}`}
         >
           <ProjectVisual project={project} />
         </div>
@@ -269,6 +269,9 @@ function ProjectCard({ project, index }: ProjectCardProps) {
           .project-number {
             font-size: clamp(2.5rem, 12vw, 4rem) !important;
           }
+          .project-card-visual--vertical {
+            aspect-ratio: 1 / 1 !important;
+          }
         }
       `}</style>
     </div>
@@ -280,13 +283,26 @@ export function ProjectVisual({ number, project }: { number?: string; project?: 
   const num = number || project?.number || '01';
   const video = project?.video;
   const images: string[] = project?.images || [];
+  const isVertical = project?.videoOrientation === 'vertical';
+  const videoAlt = project?.videoAlt || project?.title || 'Aperçu du projet';
 
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mql = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setPrefersReducedMotion(mql.matches);
+    update();
+    mql.addEventListener('change', update);
+    return () => mql.removeEventListener('change', update);
+  }, []);
+
+  useEffect(() => {
     const videoEl = videoRef.current;
-    if (!videoEl) return;
+    if (!videoEl || prefersReducedMotion) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -303,7 +319,7 @@ export function ProjectVisual({ number, project }: { number?: string; project?: 
 
     observer.observe(videoEl);
     return () => observer.disconnect();
-  }, [video]);
+  }, [video, prefersReducedMotion]);
 
   useEffect(() => {
     if (video || images.length <= 1) return;
@@ -317,6 +333,99 @@ export function ProjectVisual({ number, project }: { number?: string; project?: 
 
   // 1. Vidéo
   if (video) {
+    const hasPicturePoster = Boolean(project?.posterAvif || project?.posterWebp || project?.poster);
+
+    const mediaContent = (
+      <>
+        {hasPicturePoster && (
+          <picture
+            style={{
+              position: 'absolute',
+              inset: 0,
+              width: '100%',
+              height: '100%',
+              display: 'block',
+            }}
+          >
+            {project?.posterAvif && <source srcSet={project.posterAvif} type="image/avif" />}
+            {project?.posterWebp && <source srcSet={project.posterWebp} type="image/webp" />}
+            <img
+              src={project?.poster || project?.posterWebp || project?.posterAvif}
+              alt={videoAlt}
+              loading="lazy"
+              decoding="async"
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'contain',
+                display: 'block',
+              }}
+            />
+          </picture>
+        )}
+        {!prefersReducedMotion && (
+          <video
+            ref={videoRef}
+            src={video}
+            poster={project?.poster}
+            muted
+            loop
+            playsInline
+            preload="none"
+            aria-label={videoAlt}
+            onPlaying={() => setIsVideoPlaying(true)}
+            style={{
+              position: hasPicturePoster ? 'relative' : undefined,
+              zIndex: 1,
+              width: '100%',
+              height: '100%',
+              objectFit: 'contain',
+              display: 'block',
+              opacity: hasPicturePoster && !isVideoPlaying ? 0 : 1,
+              transition: 'opacity 0.25s ease',
+            }}
+          />
+        )}
+      </>
+    );
+
+    if (isVertical) {
+      return (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            backgroundColor: 'var(--color-surface-elevated)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 'clamp(0.75rem, 2vw, 1.5rem)',
+            overflow: 'hidden',
+          }}
+        >
+          <div
+            className="project-phone-frame"
+            style={{
+              position: 'relative',
+              height: '100%',
+              width: 'auto',
+              maxWidth: '100%',
+              aspectRatio: '9 / 16',
+              borderRadius: 'clamp(18px, 2.2vw, 28px)',
+              border: '4px solid #050505',
+              outline: '1px solid rgba(255, 255, 255, 0.14)',
+              backgroundColor: '#050505',
+              boxShadow: '0 20px 48px rgba(0, 0, 0, 0.65)',
+              overflow: 'hidden',
+              flexShrink: 0,
+            }}
+          >
+            {mediaContent}
+          </div>
+        </div>
+      );
+    }
+
     return (
       <div
         style={{
@@ -329,20 +438,7 @@ export function ProjectVisual({ number, project }: { number?: string; project?: 
           overflow: 'hidden',
         }}
       >
-        <video
-          ref={videoRef}
-          src={video}
-          poster={project?.poster}
-          muted
-          loop
-          playsInline
-          preload="none"
-          style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'contain',
-          }}
-        />
+        {mediaContent}
       </div>
     );
   }

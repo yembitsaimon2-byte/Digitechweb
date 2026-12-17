@@ -60,6 +60,8 @@ export default function RealisationsPage() {
                 <div
                   data-cursor="project"
                   className={`col-span-12 md:col-span-6 order-first project-image-container ${
+                    project.videoOrientation === 'vertical' ? 'project-card-visual--vertical ' : ''
+                  }${
                     i % 2 === 0 ? 'md:col-start-7 md:order-last' : 'md:col-start-1'
                   }`}
                   style={{
@@ -134,6 +136,14 @@ export default function RealisationsPage() {
 
       {/* CTA Final Premium */}
       <CtaSection />
+
+      <style>{`
+        @media (max-width: 768px) {
+          .project-card-visual--vertical {
+            aspect-ratio: 1 / 1 !important;
+          }
+        }
+      `}</style>
     </>
   );
 }

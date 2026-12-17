@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { gsap } from '@/lib/gsap';
 import { PROJECTS } from '@/lib/data';
+import { ProjectVisual } from '@/components/sections/ProjectsSection';
 import type { Project } from '@/types';
 
 interface CaseStudyViewProps {
@@ -181,6 +182,8 @@ export default function CaseStudyView({ project }: CaseStudyViewProps) {
             <div style={{ gridColumn: 'span 7' }} className="cs-hero-left">
               <span className="type-label" style={{ display: 'block', marginBottom: '0.75rem' }}>
                 {project.category} — {project.number}
+                {project.location ? ` · ${project.location}` : ''}
+                {project.year ? ` · ${project.year}` : ''}
               </span>
               <h1
                 className="type-display"
@@ -204,7 +207,7 @@ export default function CaseStudyView({ project }: CaseStudyViewProps) {
                   <a
                     href={project.url}
                     target="_blank"
-                    rel="noopener noreferrer"
+                    rel="noopener"
                     className="btn-primary"
                     style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}
                   >
@@ -219,9 +222,12 @@ export default function CaseStudyView({ project }: CaseStudyViewProps) {
       </section>
 
       {/* ------------------------------------------------------------
-         DÉTAILS DU PROJET (Le défi, Ce que nous avons conçu, Technologies)
+         DÉTAILS DU PROJET (Le défi, Ce que nous avons conçu, Points forts, Technologies)
          ------------------------------------------------------------ */}
-      {(project.challenge || project.solution || (project.technologies && project.technologies.length > 0)) && (
+      {(project.challenge ||
+        project.solution ||
+        (project.highlights && project.highlights.length > 0) ||
+        (project.technologies && project.technologies.length > 0)) && (
         <section
           style={{
             paddingBlock: 'clamp(3rem, 5vw, 4.5rem)',
@@ -262,13 +268,58 @@ export default function CaseStudyView({ project }: CaseStudyViewProps) {
                 </div>
               )}
 
+              {project.highlights && project.highlights.length > 0 && (
+                <div style={{ gridColumn: 'span 12' }} className="cs-details-col">
+                  <span className="type-label" style={{ display: 'block', marginBottom: '1.25rem' }}>
+                    Points forts
+                  </span>
+                  <ul
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+                      gap: '0.875rem 2rem',
+                      listStyle: 'none',
+                      padding: 0,
+                      margin: 0,
+                    }}
+                  >
+                    {project.highlights.map((item) => (
+                      <li
+                        key={item}
+                        className="type-body"
+                        style={{
+                          color: 'var(--color-cream-dim)',
+                          display: 'flex',
+                          alignItems: 'flex-start',
+                          gap: '0.75rem',
+                          lineHeight: 1.55,
+                        }}
+                      >
+                        <span
+                          aria-hidden="true"
+                          style={{
+                            width: '6px',
+                            height: '6px',
+                            borderRadius: '50%',
+                            backgroundColor: 'var(--color-accent)',
+                            marginTop: '0.55rem',
+                            flexShrink: 0,
+                          }}
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
               {project.technologies && project.technologies.length > 0 && (
                 <div
                   style={{
                     gridColumn: 'span 12',
-                    marginTop: '1.5rem',
-                    borderTop: '1px solid var(--color-border)',
-                    paddingTop: '2rem',
+                    marginTop: project.challenge || project.solution || (project.highlights && project.highlights.length > 0) ? '1.5rem' : 0,
+                    borderTop: project.challenge || project.solution || (project.highlights && project.highlights.length > 0) ? '1px solid var(--color-border)' : 'none',
+                    paddingTop: project.challenge || project.solution || (project.highlights && project.highlights.length > 0) ? '2rem' : 0,
                   }}
                   className="cs-details-col"
                 >
@@ -399,7 +450,7 @@ export default function CaseStudyView({ project }: CaseStudyViewProps) {
                 overflow: 'hidden',
                 boxShadow: 'var(--shadow-lg)',
               }}
-              className="cs-media-frame"
+              className={`cs-media-frame${project.videoOrientation === 'vertical' ? ' cs-media-frame--vertical' : ''}`}
             >
               {mediaList.map((media, index) => (
                 <div
@@ -419,21 +470,7 @@ export default function CaseStudyView({ project }: CaseStudyViewProps) {
                   }}
                 >
                   {media.type === 'video' ? (
-                    <video
-                      src={media.src}
-                      poster={project.poster}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      preload="none"
-                      style={{
-                        maxWidth: '100%',
-                        maxHeight: '100%',
-                        objectFit: 'contain',
-                        borderRadius: 'var(--radius-md)',
-                      }}
-                    />
+                    <ProjectVisual project={project} />
                   ) : (
                     <img
                       src={media.src}
@@ -540,6 +577,10 @@ export default function CaseStudyView({ project }: CaseStudyViewProps) {
           .cs-media-frame {
             max-height: 50vh !important;
             aspect-ratio: 4/3 !important;
+          }
+          .cs-media-frame--vertical {
+            max-height: 58vh !important;
+            aspect-ratio: 1 / 1 !important;
           }
           .cs-media-item {
             padding: 0.75rem !important;

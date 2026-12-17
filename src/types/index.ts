@@ -41,11 +41,18 @@ export interface Project {
   number: string;
   title: string;
   category: string;
+  location?: string;
+  year?: string;
   description: string;
   slug: string;
   video?: string;
+  videoOrientation?: 'horizontal' | 'vertical';
+  videoAlt?: string;
   poster?: string;
+  posterWebp?: string;
+  posterAvif?: string;
   images?: string[];
+  highlights?: string[];
   placeholder?: boolean;
   status?: 'published' | 'draft';
   url?: string;
