@@ -276,7 +276,7 @@ function OptionCard({
         role="radio"
         aria-checked={selected}
         data-option={option.id}
-        className={`${styles.card} ${selected ? styles.cardSelected : ''}`}
+        className={`${styles.card} ${option.hint ? styles.cardHint : ''} ${selected ? styles.cardSelected : ''}`}
         onClick={onPick}
         animate={{ opacity: dimmed ? 0.35 : 1, scale: picking && !reduce ? 0.98 : 1 }}
         whileHover={reduce ? undefined : { y: -2 }}
@@ -296,7 +296,14 @@ function OptionCard({
         <span className={styles.icon} aria-hidden="true">
           <Icon size={20} strokeWidth={1.5} />
         </span>
-        <span className={styles.label}>{option.label}</span>
+        {option.hint ? (
+          <span className={styles.text}>
+            <span className={styles.label}>{option.label}</span>
+            <span className={styles.cardHintText}>{option.hint}</span>
+          </span>
+        ) : (
+          <span className={styles.label}>{option.label}</span>
+        )}
         <span className={styles.check} aria-hidden="true">
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
             <motion.path
@@ -1174,7 +1181,7 @@ export default function ProjectWizard({ mode, origin, onClose }: ProjectWizardPr
               if (def === 'center') focusStep();
             }}
           >
-            <div className={styles.content}>{renderStep()}</div>
+            <div className={`${styles.content} ${step === 1 ? styles.contentWide : ''}`}>{renderStep()}</div>
           </motion.section>
         </AnimatePresence>
       </div>

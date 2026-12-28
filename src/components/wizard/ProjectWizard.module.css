@@ -316,6 +316,57 @@
   color: var(--pw-accent);
 }
 
+/* Cartes avec explication (étape 1) */
+.contentWide {
+  max-width: 880px;
+}
+.text {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.cardHintText {
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--color-cream-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cardHint {
+  min-height: 64px;
+  padding-top: 11px;
+  padding-bottom: 11px;
+}
+/* La coche se place en haut à droite pour laisser toute la largeur à l'explication */
+.cardHint .check {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+}
+.cardHint .label {
+  padding-right: 28px;
+}
+@media (max-width: 420px) {
+  .cardHintText {
+    font-size: 0.75rem;
+  }
+  .cardHint {
+    gap: 12px;
+    padding-left: 14px;
+    padding-right: 12px;
+  }
+}
+@media (min-width: 768px) {
+  .cardHint {
+    min-height: 72px;
+  }
+}
+
 @media (hover: hover) and (pointer: fine) {
   .key {
     display: inline-flex;

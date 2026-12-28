@@ -32,16 +32,18 @@ export interface ChoiceOption {
   icon: IconName;
   /** Formulation utilisée dans les messages (WhatsApp, e-mail). */
   phrase: string;
+  /** Courte explication affichée sous le libellé. */
+  hint?: string;
 }
 
 export const NEEDS: ChoiceOption[] = [
-  { id: 'vitrine', label: 'Site vitrine', icon: 'layout-template', phrase: 'un site vitrine' },
-  { id: 'boutique', label: 'Boutique en ligne', icon: 'shopping-bag', phrase: 'une boutique en ligne' },
-  { id: 'logiciel', label: 'Logiciel sur mesure', icon: 'code', phrase: 'un logiciel sur mesure' },
-  { id: 'mobile', label: 'Application mobile', icon: 'smartphone', phrase: 'une application mobile' },
-  { id: 'identite', label: 'Logo & identité visuelle', icon: 'pen-tool', phrase: 'un logo et une identité visuelle' },
-  { id: 'motion', label: 'Vidéo motion design', icon: 'clapperboard', phrase: 'une vidéo motion design' },
-  { id: 'conseil', label: 'Je ne sais pas encore', icon: 'circle-help', phrase: 'un conseil pour choisir la bonne solution' },
+  { id: 'vitrine', label: 'Site web vitrine', icon: 'layout-template', phrase: 'un site web vitrine', hint: 'Présenter ton activité et être trouvé sur Google' },
+  { id: 'boutique', label: 'Boutique en ligne', icon: 'shopping-bag', phrase: 'une boutique en ligne', hint: 'Vendre tes produits et recevoir des commandes' },
+  { id: 'logiciel', label: 'Logiciel sur mesure', icon: 'code', phrase: 'un logiciel sur mesure', hint: 'Gérer ton activité (stocks, clients, réservations…)' },
+  { id: 'mobile', label: 'Application mobile', icon: 'smartphone', phrase: 'une application mobile', hint: 'Une application sur iPhone et Android' },
+  { id: 'identite', label: 'Logo & identité visuelle', icon: 'pen-tool', phrase: 'un logo et une identité visuelle', hint: 'Logo, couleurs et image de marque' },
+  { id: 'motion', label: 'Vidéo motion design', icon: 'clapperboard', phrase: 'une vidéo motion design', hint: 'Une vidéo animée pour présenter ton activité' },
+  { id: 'conseil', label: 'Je ne sais pas encore', icon: 'circle-help', phrase: 'un conseil pour choisir la bonne solution', hint: 'On te conseille gratuitement' },
 ];
 
 export const ACTIVITIES: ChoiceOption[] = [
