@@ -7,6 +7,7 @@ import Footer from '@/components/layout/Footer';
 import Providers from '@/components/layout/Providers';
 import CustomCursor from '@/components/ui/CustomCursor';
 import FloatingWhatsApp from '@/components/ui/FloatingWhatsApp';
+import WizardOverlayHost from '@/components/wizard/WizardOverlayHost';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
@@ -184,6 +185,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </main>
           <Footer />
+          <WizardOverlayHost />
         </Providers>
         <FloatingWhatsApp />
         <Analytics />

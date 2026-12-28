@@ -8,121 +8,132 @@ const getResendClient = () => {
   return new Resend(apiKey);
 };
 
-// Adresse de destination officielle (par défaut l'email lié au compte Resend gratuit)
+// Adresse de destination (variable Vercel CONTACT_RECIPIENT_EMAIL, sinon l'e-mail du compte Resend)
 const RECIPIENT_EMAIL = process.env.CONTACT_RECIPIENT_EMAIL || 'yembitsaimon2@gmail.com';
+
+const escapeHtml = (value: string) =>
+  value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
+const str = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { nom, entreprise, email, telephone, typeProjet, budget, message, _gotcha } = body;
 
     // Protection anti-spam Honeypot
-    if (_gotcha) {
-      return NextResponse.json({ success: true, message: 'Message reçu' }, { status: 200 });
+    if (body?._gotcha) {
+      return NextResponse.json({ success: true }, { status: 200 });
     }
 
-    // Validation des données côté serveur
-    if (!nom || typeof nom !== 'string' || !nom.trim()) {
-      return NextResponse.json({ error: 'Le champ Nom est requis.' }, { status: 400 });
-    }
+    const firstName = str(body.firstName, 60);
+    const phone = str(body.phone, 24);
+    const email = str(body.email, 150);
+    const need = str(body.need, 80) || 'Non précisé';
+    const activity = str(body.activity, 100) || 'Non précisée';
+    const timing = str(body.timing, 60) || 'Non précisé';
+    const budget = str(body.budget, 60) || 'Non précisé';
+    const country = str(body.country, 40);
+    const origin = str(body.origin, 200) || 'Non précisée';
+    const submittedAtRaw = str(body.submittedAt, 40);
 
-    if (!email || typeof email !== 'string' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    // Validation côté serveur
+    if (!firstName) {
+      return NextResponse.json({ error: 'Le prénom est requis.' }, { status: 400 });
+    }
+    const phoneDigits = phone.replace(/\D/g, '');
+    if (!/^\+?[\d\s]+$/.test(phone) || phoneDigits.length < 8 || phoneDigits.length > 16) {
+      return NextResponse.json({ error: 'Numéro WhatsApp invalide.' }, { status: 400 });
+    }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json({ error: 'Adresse e-mail invalide.' }, { status: 400 });
     }
 
-    if (!message || typeof message !== 'string' || !message.trim()) {
-      return NextResponse.json({ error: 'Le message est requis.' }, { status: 400 });
-    }
-
-    // Protection contre les payloads trop volumineux
-    if (nom.length > 100 || email.length > 150 || message.length > 5000) {
-      return NextResponse.json({ error: 'Contenu trop volumineux.' }, { status: 400 });
-    }
-
     const resend = getResendClient();
-
     if (!resend) {
-      console.warn('⚠️ RESEND_API_KEY non configurée dans les variables d’environnement.');
+      console.warn('RESEND_API_KEY non configurée dans les variables d’environnement.');
       return NextResponse.json(
-        {
-          error: "Le service d'email n'est pas encore initialisé (clé RESEND_API_KEY manquante). Contactez-nous directement via WhatsApp au +212 770 742 458.",
-        },
+        { error: "Le service d'e-mail n'est pas configuré. Contactez-nous via WhatsApp au +212 770 742 458." },
         { status: 503 }
       );
     }
 
-    // Construction de l'email HTML propre aux couleurs Digitech Web
-    const emailHtml = `
-      <!DOCTYPE html>
-      <html>
-        <head>
-          <meta charset="utf-8">
-          <style>
-            body { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; background-color: #0a0a0a; color: #f5f0eb; padding: 30px; margin: 0; }
-            .container { max-width: 600px; margin: 0 auto; background-color: #111111; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 32px; }
-            .header { border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 20px; margin-bottom: 24px; }
-            .title { font-size: 20px; font-weight: 700; color: #c8f04a; margin: 0 0 6px 0; text-transform: uppercase; letter-spacing: 1px; }
-            .subtitle { font-size: 13px; color: #9a9590; margin: 0; }
-            .field-group { margin-bottom: 18px; }
-            .field-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #5a5753; margin-bottom: 4px; font-weight: 600; }
-            .field-value { font-size: 15px; color: #f5f0eb; line-height: 1.5; }
-            .highlight { color: #c8f04a; font-weight: 600; }
-            .message-box { background-color: #161616; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 18px; margin-top: 10px; font-size: 14px; white-space: pre-wrap; color: #f5f0eb; }
-            .footer { margin-top: 32px; pt: 20px; border-top: 1px solid rgba(255,255,255,0.1); font-size: 12px; color: #5a5753; text-align: center; }
-          </style>
-        </head>
-        <body>
-          <div class="container">
-            <div class="header">
-              <h1 class="title">Nouvelle Demande de Projet</h1>
-              <p class="subtitle">Transmise via le formulaire de contact digitechweb.online</p>
-            </div>
+    const submittedAt = (() => {
+      const d = submittedAtRaw ? new Date(submittedAtRaw) : new Date();
+      const date = Number.isNaN(d.getTime()) ? new Date() : d;
+      return date.toLocaleString('fr-FR', { timeZone: 'Africa/Casablanca', dateStyle: 'full', timeStyle: 'short' });
+    })();
 
-            <div class="field-group">
-              <div class="field-label">Expéditeur</div>
-              <div class="field-value"><strong>${nom}</strong> ${entreprise ? `(${entreprise})` : ''}</div>
-            </div>
+    const waReply = `https://wa.me/${phoneDigits}?text=${encodeURIComponent(
+      `Bonjour ${firstName}, c'est Digitech Web. Merci pour ta demande (${need}).`
+    )}`;
 
-            <div class="field-group">
-              <div class="field-label">Contact</div>
-              <div class="field-value">
-                E-mail : <a href="mailto:${email}" style="color: #c8f04a; text-decoration: none;">${email}</a><br>
-                ${telephone ? `Téléphone : <a href="tel:${telephone}" style="color: #f5f0eb; text-decoration: none;">${telephone}</a>` : 'Téléphone : Non renseigné'}
-              </div>
-            </div>
+    const rows: Array<[string, string, boolean?]> = [
+      ['Besoin', need, true],
+      ['Activité', activity],
+      ['Délai', timing],
+      ['Budget', budget, true],
+    ];
 
-            <div class="field-group">
-              <div class="field-label">Détails du Projet</div>
-              <div class="field-value">
-                Type de projet : <span class="highlight">${typeProjet || 'Non spécifié'}</span><br>
-                Budget indicatif : <span class="highlight">${budget || 'Non spécifié'}</span>
-              </div>
-            </div>
+    const row = (label: string, value: string, highlight = false) => `
+      <tr>
+        <td style="padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#8a8580;width:120px;vertical-align:top;">${escapeHtml(label)}</td>
+        <td style="padding:12px 0;border-bottom:1px solid rgba(255,255,255,0.08);font-size:15px;color:${highlight ? '#c8f04a' : '#f5f0eb'};font-weight:${highlight ? 600 : 400};">${value}</td>
+      </tr>`;
 
-            <div class="field-group">
-              <div class="field-label">Message</div>
-              <div class="message-box">${message}</div>
-            </div>
+    const emailHtml = `<!DOCTYPE html>
+<html lang="fr">
+  <head><meta charset="utf-8"></head>
+  <body style="margin:0;padding:28px;background:#0a0a0a;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#f5f0eb;">
+    <div style="max-width:600px;margin:0 auto;background:#111111;border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:32px;">
+      <p style="margin:0 0 6px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#c8f04a;font-weight:600;">Nouveau projet</p>
+      <h1 style="margin:0 0 24px;font-size:22px;color:#f5f0eb;">${escapeHtml(firstName)} — ${escapeHtml(need)}</h1>
+      <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;">
+        ${rows.map(([l, v, h]) => row(l, escapeHtml(v), h)).join('')}
+        ${row('Prénom', escapeHtml(firstName))}
+        ${row('WhatsApp', `<a href="${waReply}" style="color:#f5f0eb;">${escapeHtml(phone)}</a>${country ? ` <span style="color:#8a8580;">(${escapeHtml(country)})</span>` : ''}`)}
+        ${row('E-mail', email ? `<a href="mailto:${escapeHtml(email)}" style="color:#f5f0eb;">${escapeHtml(email)}</a>` : '<span style="color:#8a8580;">Non renseigné</span>')}
+        ${row('Page d’origine', escapeHtml(origin))}
+        ${row('Date', escapeHtml(submittedAt))}
+      </table>
+      <p style="margin:28px 0 0;">
+        <a href="${waReply}" style="display:inline-block;background:#25d366;color:#08130c;text-decoration:none;font-weight:600;font-size:14px;padding:12px 22px;border-radius:999px;">Répondre sur WhatsApp</a>
+      </p>
+      <p style="margin:28px 0 0;font-size:12px;color:#5a5753;">Demande envoyée depuis le parcours « Démarrer un projet » de digitechweb.online</p>
+    </div>
+  </body>
+</html>`;
 
-            <div class="footer">
-              Message envoyé depuis le site Digitech Web • ${new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' })}
-            </div>
-          </div>
-        </body>
-      </html>
-    `;
+    const text = [
+      `Nouveau projet : ${need} — ${firstName}`,
+      '',
+      `Besoin : ${need}`,
+      `Activité : ${activity}`,
+      `Délai : ${timing}`,
+      `Budget : ${budget}`,
+      `Prénom : ${firstName}`,
+      `WhatsApp : ${phone}${country ? ` (${country})` : ''}`,
+      `E-mail : ${email || 'Non renseigné'}`,
+      `Page d'origine : ${origin}`,
+      `Date : ${submittedAt}`,
+    ].join('\n');
 
     const { data, error } = await resend.emails.send({
       from: 'Digitech Web <onboarding@resend.dev>', // Ou adresse de domaine vérifiée
       to: [RECIPIENT_EMAIL],
-      replyTo: email,
-      subject: `[Nouveau Projet Digitech Web] — ${nom}${typeProjet ? ` (${typeProjet})` : ''}`,
+      ...(email ? { replyTo: email } : {}),
+      subject: `Nouveau projet : ${need} — ${firstName}`,
       html: emailHtml,
+      text,
     });
 
     if (error) {
       console.error('Erreur lors de l’envoi Resend:', error);
-      return NextResponse.json({ error: 'Erreur lors de l’envoi de votre message. Veuillez réessayer.' }, { status: 500 });
+      return NextResponse.json({ error: 'Erreur lors de l’envoi. Veuillez réessayer.' }, { status: 500 });
     }
 
     return NextResponse.json({ success: true, data }, { status: 200 });
