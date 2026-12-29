@@ -61,7 +61,7 @@ export default function CtaSection() {
       id="demarrer"
       aria-label="Démarrer un projet avec Digitech Web"
       style={{
-        paddingBlock: 'var(--section-lg)',
+        paddingBlock: 'var(--section-md)',
         paddingInline: 'var(--grid-gutter)',
         borderTop: '1px solid var(--color-border)',
         backgroundColor: 'var(--color-surface)',
@@ -90,7 +90,7 @@ export default function CtaSection() {
         {/* Titre géant */}
         <h2
           ref={titleRef}
-          aria-label="Votre prochaine idée mérite une vraie expérience digitale."
+          aria-label="Prêt à lancer ton projet ?"
           style={{
             fontFamily: 'var(--font-display)',
             fontSize: 'var(--text-giant)',
@@ -102,7 +102,7 @@ export default function CtaSection() {
             overflow: 'hidden',
           }}
         >
-          {['Votre', 'prochaine', 'idée', 'mérite', 'une vraie', 'expérience', 'digitale.'].map(
+          {['Prêt à lancer', 'ton projet\u00a0?'].map(
             (word, i) => (
               <span
                 key={i}
@@ -112,7 +112,7 @@ export default function CtaSection() {
                   data-word
                   style={{
                     display: 'block',
-                    color: word === 'digitale.' ? 'var(--color-accent)' : 'var(--color-cream)',
+                    color: i === 1 ? 'var(--color-accent)' : 'var(--color-cream)',
                   }}
                 >
                   {word}
@@ -182,7 +182,7 @@ export default function CtaSection() {
               <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
               <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
             </svg>
-            Discuter sur WhatsApp
+            Écrire sur WhatsApp
           </a>
         </div>
       </div>

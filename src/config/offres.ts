@@ -50,7 +50,7 @@ export const WHATSAPP_MESSAGES = {
   hero: 'Bonjour Digitech Web, je souhaite un projet pour mon activité : ',
   ctaFinal: 'Bonjour Digitech Web, je souhaite un projet pour mon activité : ',
   floating: 'Bonjour Digitech Web, je souhaite discuter d’un projet.',
-  formuleVitrine: 'Bonjour Digitech Web, je suis intéressé par la formule Site vitrine. Mon activité : ',
+  formuleVitrine: 'Bonjour Digitech Web, je suis intéressé par la formule Site web vitrine. Mon activité : ',
   formuleBoutique: 'Bonjour Digitech Web, je suis intéressé par la formule Boutique en ligne. Je vends : ',
   formuleSurMesure: "Bonjour Digitech Web, j'ai besoin d'un outil sur mesure pour : ",
   advice: 'Bonjour Digitech Web, je souhaite être conseillé sur la formule adaptée à mon activité.',
@@ -104,16 +104,16 @@ export const OFFERS_CONFIG = {
   sectionLabel: 'Formules',
   title: 'Un projet clair, un prix clair.',
   subtitle:
-    'Choisissez votre point de départ. Après un premier échange, vous recevez un devis précis, sans surprise.',
+    'Choisis ton point de départ. Après un premier échange, tu reçois un devis précis, sans surprise.',
   hostingNote:
     'Hébergement, nom de domaine et maintenance : expliqués et chiffrés avant de commencer.',
   adviceText:
-    'Vous ne savez pas quelle formule choisir ? Écrivez-nous, on vous conseille gratuitement.',
+    'Tu hésites entre deux formules ? On te conseille gratuitement.',
   plans: [
     {
       id: 'vitrine',
-      name: 'Site vitrine',
-      tagline: 'Soyez trouvé, inspirez confiance, recevez des demandes.',
+      name: 'Site web vitrine',
+      tagline: 'Sois trouvé sur Google et reçois des demandes.',
       startingPricePrefix: 'À partir de',
       isCustomQuote: false,
       prices: {
@@ -123,7 +123,7 @@ export const OFFERS_CONFIG = {
       },
       deliveryTime: 'Livré en 2 à 3 semaines',
       features: [
-        "Design sur mesure, à l'image de votre marque",
+        "Design sur mesure, à l'image de ta marque",
         'Parfait sur téléphone, tablette et ordinateur',
         'Bouton WhatsApp et formulaire de contact',
         'Référencement Google de base',
@@ -137,7 +137,7 @@ export const OFFERS_CONFIG = {
     {
       id: 'boutique',
       name: 'Boutique en ligne',
-      tagline: 'Vendez 24 h/24, même pendant que vous dormez.',
+      tagline: 'Vends 24 h/24, même pendant que tu dors.',
       isPopular: true,
       popularBadge: 'Recommandée',
       startingPricePrefix: 'À partir de',
@@ -150,7 +150,7 @@ export const OFFERS_CONFIG = {
       deliveryTime: 'Livrée en 3 à 5 semaines',
       features: [
         'Catalogue avec photos, prix et stock',
-        'Commandes reçues en temps réel sur votre téléphone',
+        'Commandes reçues en temps réel sur ton téléphone',
         'Paiement à la livraison ou Mobile Money',
         "Espace d'administration simple à utiliser",
       ],
@@ -163,7 +163,7 @@ export const OFFERS_CONFIG = {
     {
       id: 'sur_mesure',
       name: 'Logiciel sur mesure',
-      tagline: 'Gagnez des heures chaque semaine avec un outil fait pour vous.',
+      tagline: 'Gagne des heures chaque semaine avec un outil fait pour toi.',
       quoteSubtitle: 'Devis gratuit',
       isCustomQuote: true,
       prices: {
@@ -173,7 +173,7 @@ export const OFFERS_CONFIG = {
       },
       deliveryTime: 'Livré en 6 à 10 semaines',
       features: [
-        'Analyse de votre fonctionnement actuel',
+        'Analyse de ton fonctionnement actuel',
         'Tableau de bord et statistiques',
         "Comptes utilisateurs et droits d'accès",
         'Accompagnement après la mise en ligne',
@@ -193,6 +193,8 @@ export const OFFERS_CONFIG = {
 export interface GuaranteeItem {
   id: string;
   title: string;
+  /** Libellé court, badge de l'accueil */
+  badge: string;
   description: string;
   icon: 'calendar' | 'refresh' | 'graduation' | 'shield';
 }
@@ -203,24 +205,28 @@ export const GUARANTEES_CONFIG = {
     {
       id: 'delais',
       title: 'Délais annoncés dès le départ',
-      description: 'Vous savez quand votre projet sera en ligne.',
+      badge: 'Délais annoncés',
+      description: 'Tu sais quand ton projet sera en ligne.',
       icon: 'calendar',
     },
     {
       id: 'retouches',
       title: '2 séries de retouches incluses',
+      badge: '2 séries de retouches',
       description: "On ajuste jusqu'à ce que ce soit juste.",
       icon: 'refresh',
     },
     {
       id: 'formation',
       title: 'Formation à la prise en main',
-      description: 'Vous gérez votre site en toute autonomie.',
+      badge: 'Formation incluse',
+      description: 'Tu gères ton site en toute autonomie.',
       icon: 'graduation',
     },
     {
       id: 'suivi',
       title: '1 mois de suivi offert',
+      badge: '1 mois de suivi offert',
       description: 'On reste disponibles après la mise en ligne.',
       icon: 'shield',
     },

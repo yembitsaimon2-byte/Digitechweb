@@ -1,24 +1,37 @@
 import type { Metadata } from 'next';
 import HeroSection from '@/components/sections/HeroSection';
-import IntroSection from '@/components/sections/IntroSection';
-import MotionSection from '@/components/sections/MotionSection';
-import ServicesSection from '@/components/sections/ServicesSection';
+import WorkSection from '@/components/sections/WorkSection';
 import OffersSection from '@/components/sections/OffersSection';
-import GuaranteesSection from '@/components/sections/GuaranteesSection';
-import ProjectsSection from '@/components/sections/ProjectsSection';
-import MethodSection from '@/components/sections/MethodSection';
-import TechSection from '@/components/sections/TechSection';
+import HowWeWorkSection from '@/components/sections/HowWeWorkSection';
 import AboutSection from '@/components/sections/AboutSection';
 import TestimonialsSection from '@/components/sections/TestimonialsSection';
 import CtaSection from '@/components/sections/CtaSection';
 import { SITE_URL } from '@/lib/data';
 
+const HOME_TITLE = 'Digitech Web — Sites web, boutiques en ligne et logiciels sur mesure';
+const HOME_DESCRIPTION =
+  'On crée le site qui fait vendre ton business : sites web, boutiques en ligne et logiciels sur mesure, à partir de 3 000 DH, avec un devis clair et sans surprise.';
+
 export const metadata: Metadata = {
-  title: 'Digitech Web — Agence Digitale Premium | Sites, Logiciels, Applications',
-  description:
-    'Digitech Web conçoit et développe des expériences numériques, des logiciels sur mesure et des identités digitales. Studio fondé par Yembit Saïmon.',
+  title: { absolute: HOME_TITLE },
+  description: HOME_DESCRIPTION,
   alternates: {
     canonical: 'https://www.digitechweb.online',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'fr_FR',
+    url: 'https://www.digitechweb.online',
+    siteName: 'Digitech Web',
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Digitech Web' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: ['/og-image.jpg'],
   },
 };
 
@@ -56,8 +69,9 @@ const videoObjectsLd = {
 };
 
 /**
- * Page d'accueil — assemblage des sections.
- * Server Component : les sections client sont marquées 'use client'.
+ * Page d'accueil — 6 sections : Hero (+ 4 services), Réalisations,
+ * Formules, Comment on travaille, Fondateur, Appel à l'action.
+ * Les contenus détaillés vivent sur /services, /realisations et /a-propos.
  */
 export default function HomePage() {
   return (
@@ -67,15 +81,11 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(videoObjectsLd) }}
       />
       <HeroSection />
-      <IntroSection />
-      <MotionSection />
-      <ServicesSection />
-      <ProjectsSection />
+      <WorkSection />
       <OffersSection />
-      <GuaranteesSection />
-      <MethodSection />
-      <TechSection />
+      <HowWeWorkSection />
       <AboutSection />
+      {/* N'affiche rien tant qu'il n'y a pas de vrais témoignages */}
       <TestimonialsSection />
       <CtaSection />
     </>

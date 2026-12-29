@@ -5,8 +5,8 @@ import Link from 'next/link';
 import { gsap } from '@/lib/gsap';
 
 /**
- * AboutSection — Fondateur + Vision sur la page d'accueil.
- * Présentation éditoriale, pas une carte de profil.
+ * AboutSection — Le fondateur, version courte pour l'accueil.
+ * La vision et le portrait complet sont sur la page À propos.
  */
 export default function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -65,22 +65,15 @@ export default function AboutSection() {
       id="a-propos"
       aria-label="À propos de Digitech Web"
       style={{
-        paddingBlock: 'var(--section-lg)',
+        paddingBlock: 'var(--section-md)',
         paddingInline: 'var(--grid-gutter)',
         borderTop: '1px solid var(--color-border)',
       }}
     >
       <div style={{ maxWidth: 'var(--container)', margin: '0 auto' }}>
-        {/* En-tête de section */}
-        <div style={{ marginBottom: 'clamp(3rem, 6vw, 5rem)' }}>
-          <span className="type-label" style={{ display: 'block', marginBottom: '1rem' }}>
-            Derrière l'agence
-          </span>
-          <h2 className="type-h1" style={{ color: 'var(--color-cream)', maxWidth: '16ch' }}>
-            Derrière Digitech Web,{' '}
-            <span style={{ color: 'var(--color-cream-dim)' }}>une vision.</span>
-          </h2>
-        </div>
+        <span className="type-label" style={{ display: 'block', marginBottom: 'clamp(2rem, 4vw, 3rem)' }}>
+          Le fondateur
+        </span>
 
         {/* Grille fondateur */}
         <div
@@ -88,7 +81,7 @@ export default function AboutSection() {
             display: 'grid',
             gridTemplateColumns: 'repeat(12, 1fr)',
             gap: 'var(--grid-gutter)',
-            alignItems: 'start',
+            alignItems: 'center',
           }}
           className="about-founder-grid"
         >
@@ -96,7 +89,7 @@ export default function AboutSection() {
           <div
             ref={leftRef}
             style={{
-              gridColumn: 'span 5',
+              gridColumn: 'span 4',
               opacity: 0,
             }}
             className="about-portrait-col"
@@ -150,9 +143,8 @@ export default function AboutSection() {
           <div
             ref={rightRef}
             style={{
-              gridColumn: '7 / span 6',
+              gridColumn: '6 / span 7',
               opacity: 0,
-              paddingTop: 'clamp(0.5rem, 3vw, 3rem)',
             }}
             className="about-text-col"
           >
@@ -172,18 +164,7 @@ export default function AboutSection() {
               className="type-small"
               style={{ color: 'var(--color-accent)', marginBottom: '2rem' }}
             >
-              Fondateur et directeur créatif
-            </p>
-
-            <p className="type-body-lg" style={{ color: 'var(--color-cream-dim)', marginBottom: '2rem' }}>
-              Digitech Web est une agence digitale née d'une ambition simple : créer des
-              expériences numériques qui combinent créativité, technologie et impact.
-            </p>
-
-            <p className="type-body" style={{ color: 'var(--color-cream-dim)', marginBottom: '3rem' }}>
-              Passionné par le digital, le design et l'innovation, Yembit Saïmon a fondé
-              Digitech Web avec la volonté de réunir créativité, technologie et vision
-              stratégique au sein d'un même studio.
+              Fondateur &amp; directeur créatif
             </p>
 
             {/* Citation */}
@@ -192,7 +173,7 @@ export default function AboutSection() {
               style={{
                 borderLeft: '2px solid var(--color-accent)',
                 paddingLeft: '1.5rem',
-                marginBottom: '3rem',
+                marginBottom: '2rem',
                 opacity: 0,
               }}
             >
@@ -212,25 +193,14 @@ export default function AboutSection() {
               </p>
             </blockquote>
 
-            {/* Vision */}
-            <div
-              style={{
-                borderTop: '1px solid var(--color-border)',
-                paddingTop: '2rem',
-              }}
-            >
-              <span className="type-label" style={{ display: 'block', marginBottom: '1rem' }}>
-                Notre vision
-              </span>
-              <p className="type-body" style={{ color: 'var(--color-cream-dim)', marginBottom: '1.5rem' }}>
-                Créer des expériences digitales qui ne se contentent pas d'exister, mais
-                qui donnent aux marques les moyens de se démarquer, de grandir et d'évoluer.
-              </p>
-              <Link href="/a-propos" className="btn-link" id="about-link">
-                En savoir plus
-                <span aria-hidden="true" style={{ marginLeft: '0.25rem' }}>→</span>
-              </Link>
-            </div>
+            <p className="type-body" style={{ color: 'var(--color-cream-dim)', marginBottom: '1.75rem', maxWidth: '52ch' }}>
+              Passionné de design et de technologie, il a fondé Digitech Web pour réunir
+              créativité, technique et stratégie dans un même studio.
+            </p>
+            <Link href="/a-propos" className="btn-link" id="about-link">
+              En savoir plus
+              <span aria-hidden="true" style={{ marginLeft: '0.25rem' }}>→</span>
+            </Link>
           </div>
         </div>
       </div>
@@ -246,8 +216,8 @@ export default function AboutSection() {
             grid-row: 1 !important;
           }
           .about-portrait-frame {
-            max-height: 400px;
-            aspect-ratio: auto !important;
+            max-width: 320px;
+            aspect-ratio: 4 / 5 !important;
           }
           .about-text-col {
             grid-column: span 12 !important;

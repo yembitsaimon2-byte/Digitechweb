@@ -99,7 +99,7 @@ export default function OffersSection() {
       id="formules"
       aria-label="Nos formules et tarifs"
       style={{
-        paddingBlock: 'var(--section-lg)',
+        paddingBlock: 'var(--section-md)',
         paddingInline: 'var(--grid-gutter)',
         borderTop: '1px solid var(--color-border)',
         backgroundColor: 'var(--color-black)',
@@ -559,7 +559,7 @@ export default function OffersSection() {
                 fontWeight: 600,
               }}
             >
-              Écrivez-nous sur WhatsApp
+              Écris-nous sur WhatsApp
             </a>
           </p>
         </div>

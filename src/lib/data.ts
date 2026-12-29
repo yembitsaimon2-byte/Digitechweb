@@ -151,6 +151,7 @@ export const MOTION_VIDEOS: MotionVideo[] = [
     title: 'MillionBuild',
     category: 'Motion design',
     slug: 'millionbuild',
+    tagline: 'Une app de commande de matériaux de construction.',
     teaserMp4: '/videos/millionbuild-teaser.mp4',
     teaserWebm: '/videos/millionbuild-teaser.webm',
     fullMp4: '/videos/millionbuild-full.mp4',
@@ -166,6 +167,7 @@ export const MOTION_VIDEOS: MotionVideo[] = [
     title: 'SAB Service',
     category: 'Motion design',
     slug: 'sab-service',
+    tagline: 'Accompagnement administratif pour étudiants et pros.',
     teaserMp4: '/videos/sab-service-teaser.mp4',
     teaserWebm: '/videos/sab-service-teaser.webm',
     fullMp4: '/videos/sab-service-full.mp4',
@@ -181,6 +183,7 @@ export const MOTION_VIDEOS: MotionVideo[] = [
     title: 'Shopishap',
     category: 'Motion design',
     slug: 'shopishap',
+    tagline: 'Une plateforme pour créer sa boutique en ligne.',
     teaserMp4: '/videos/shopishap-teaser.mp4',
     teaserWebm: '/videos/shopishap-teaser.webm',
     fullMp4: '/videos/shopishap-full.mp4',
@@ -204,6 +207,7 @@ export const PROJECTS: Project[] = [
     description:
       'Boutique en ligne premium pour une parfumerie de Libreville : catalogue de parfums par univers, commande en quelques clics, livraison par zone et confirmation directe sur WhatsApp.',
     slug: 'ambrosie',
+    tagline: 'Parfumerie en ligne, commande confirmée sur WhatsApp.',
     video: '/videos/ambrosie.mp4',
     videoOrientation: 'vertical',
     videoAlt: 'Démonstration du site e-commerce Ambrosíe – Atelier Manga sur mobile',
@@ -238,6 +242,7 @@ export const PROJECTS: Project[] = [
     description:
       'Un site vitrine élégant pour un restaurant japonais, pensé pour donner envie et faciliter la réservation en ligne.',
     slug: 'sushi-sensation',
+    tagline: 'Site web vitrine d’un restaurant japonais, avec réservation.',
     video: '/videos/sushi-sensation.mp4',
     images: [
       '/images/sushi-sensation/sushi-01.png',
@@ -253,6 +258,7 @@ export const PROJECTS: Project[] = [
     description:
       'Une marketplace intuitive qui connecte vendeurs et acheteurs, avec une expérience fluide de la découverte au paiement.',
     slug: 'mbolo-samba',
+    tagline: 'Marketplace qui relie vendeurs et acheteurs.',
     video: '/videos/mbolo-samba.mp4',
     images: [
       '/images/mbolo-samba/mbolo-01.jpg',
@@ -267,6 +273,7 @@ export const PROJECTS: Project[] = [
     description:
       'Un logiciel de gestion sur mesure pour agences automobiles, du suivi de stock à la relation client.',
     slug: 'digiautocars',
+    tagline: 'Logiciel de gestion pour agences automobiles.',
     images: [
       '/images/digiautocars/digiautocars-01.jpg',
       '/images/digiautocars/digiautocars-02.jpg',
@@ -282,6 +289,7 @@ export const PROJECTS: Project[] = [
     description:
       'Un portfolio éditorial et immersif pour une mannequin, pensé d\'abord pour le mobile : direction artistique haute couture, galeries photo et vidéo.',
     slug: 'dorcas-moira',
+    tagline: 'Portfolio mode pour une mannequin, pensé mobile.',
     video: '/videos/dorcas-moira.mp4',
     poster: '/videos/dorcas-moira-poster.jpg',
     images: [],
@@ -309,24 +317,28 @@ export const METHOD_STEPS: MethodStep[] = [
   {
     number: '01',
     title: 'Comprendre',
+    short: 'On écoute ton activité, tes clients et tes objectifs.',
     description:
       'Nous commençons par comprendre votre activité, vos utilisateurs et vos objectifs.',
   },
   {
     number: '02',
     title: 'Concevoir',
+    short: 'On dessine un site clair, beau et simple à utiliser.',
     description:
       'Nous transformons la stratégie en une expérience claire, intuitive et mémorable.',
   },
   {
     number: '03',
     title: 'Construire',
+    short: 'On le développe rapide, solide et prêt à grandir.',
     description:
       'Nous développons une solution performante, scalable et adaptée à votre environnement.',
   },
   {
     number: '04',
     title: 'Déployer',
+    short: 'On le met en ligne, on mesure et on l’améliore.',
     description:
       'Nous lançons le projet, analysons les résultats et continuons à l\'améliorer.',
   },

@@ -12,20 +12,27 @@ const HeroCanvas = dynamic(() => import('@/components/three/HeroCanvas'), {
   ssr: false,
 });
 
+const HERO_SERVICES = [
+  { label: 'Sites web', href: '/services#sites-web' },
+  { label: 'Boutiques en ligne', href: '/services#ecommerce' },
+  { label: 'Logiciels sur mesure', href: '/services#logiciels' },
+  { label: 'Vidéos motion design', href: '/services#motion-design' },
+];
+
 /**
  * HeroSection — Section principale de la page d'accueil.
- * Titre immense, sous-titre, 2 CTAs, canvas WebGL en fond.
+ * Titre, sous-titre, 2 CTAs, 4 services clés, canvas WebGL en fond.
  */
 export default function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
   const line1Ref = useRef<HTMLSpanElement>(null);
   const line2Ref = useRef<HTMLSpanElement>(null);
+  const line3Ref = useRef<HTMLSpanElement>(null);
   const subtitleRef = useRef<HTMLParagraphElement>(null);
   const ctasRef = useRef<HTMLDivElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
   const scrollHintRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
 
   // Canvas Three.js : activé uniquement sur Desktop pour maximiser le score Lighthouse mobile
   const [showCanvas, setShowCanvas] = useState(false);
@@ -38,27 +45,6 @@ export default function HeroSection() {
         setShowCanvas(true);
       }
     }
-  }, []);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            video.play().catch(() => {});
-          } else {
-            video.pause();
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    observer.observe(video);
-    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -85,6 +71,12 @@ export default function HeroSection() {
         { y: '110%', opacity: 0 },
         { y: '0%', opacity: 1, duration: 1, ease: 'power4.out' },
         0.3
+      );
+      tl.fromTo(
+        line3Ref.current,
+        { y: '110%', opacity: 0 },
+        { y: '0%', opacity: 1, duration: 1, ease: 'power4.out' },
+        0.45
       );
       tl.fromTo(
         subtitleRef.current,
@@ -198,9 +190,8 @@ export default function HeroSection() {
               className="type-display"
               style={{
                 color: 'var(--color-cream)',
-                fontSize: 'clamp(2.15rem, 3.8vw, 3.6rem)',
-                lineHeight: 1.15,
-                maxWidth: '44ch',
+                fontSize: 'clamp(2.2rem, 4.6vw, 4.25rem)',
+                lineHeight: 1.08,
                 marginBottom: 'clamp(1.5rem, 2.5vw, 2.25rem)',
               }}
             >
@@ -208,14 +199,14 @@ export default function HeroSection() {
                 style={{ display: 'block', overflow: 'hidden' }}
               >
                 <span ref={line1Ref} style={{ display: 'block', opacity: 0 }}>
-                  Nous digitalisons votre activité pour vous aider
+                  On crée le site
                 </span>
               </span>
               <span
                 style={{ display: 'block', overflow: 'hidden' }}
               >
                 <span ref={line2Ref} style={{ display: 'block', opacity: 0 }}>
-                  à mieux{' '}
+                  qui fait{' '}
                   <em
                     style={{
                       fontStyle: 'normal',
@@ -225,7 +216,11 @@ export default function HeroSection() {
                   >
                     vendre
                   </em>
-                  , mieux travailler et mieux grandir.
+                </span>
+              </span>
+              <span style={{ display: 'block', overflow: 'hidden' }}>
+                <span ref={line3Ref} style={{ display: 'block', opacity: 0 }}>
+                  ton business.
                 </span>
               </span>
             </h1>
@@ -243,7 +238,7 @@ export default function HeroSection() {
                 color: 'var(--color-cream-dim)',
               }}
             >
-              Sites web, applications, logiciels sur mesure et plateformes digitales : nous créons les outils dont votre entreprise a besoin pour atteindre ses objectifs, servir ses clients et accélérer sa croissance.
+              Sites web, boutiques en ligne et logiciels sur mesure, à partir de 3&nbsp;000&nbsp;DH.
             </p>
 
             {/* CTAs */}
@@ -299,105 +294,77 @@ export default function HeroSection() {
                   <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
                   <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
                 </svg>
-                Discuter sur WhatsApp
+                Écrire sur WhatsApp
               </a>
-              <Link href="/realisations" className="btn-ghost" id="hero-cta-secondary">
-                Découvrir nos réalisations
-              </Link>
             </div>
           </div>
 
-          {/* Colonne droite — Aperçu vidéo projet */}
+          {/* Colonne droite — 4 services clés */}
           <div
             ref={mediaRef}
-            style={{
-              gridColumn: '8 / span 5',
-              opacity: 0,
-            }}
+            style={{ gridColumn: '9 / span 4', opacity: 0 }}
             className="hero-right"
           >
-            <div
-              style={{
-                backgroundColor: 'var(--color-surface-elevated)',
-                borderRadius: 'var(--radius-xl)',
-                border: '1px solid var(--color-border)',
-                overflow: 'hidden',
-                position: 'relative',
-                boxShadow: 'var(--shadow-lg)',
-              }}
-            >
-              <div
-                style={{
-                  width: '100%',
-                  aspectRatio: '16/10',
-                  backgroundColor: 'var(--color-surface)',
-                  position: 'relative',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                }}
-              >
-                <video
-                  ref={videoRef}
-                  src="/videos/sushi-sensation.mp4"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'contain',
-                    backgroundColor: 'var(--color-surface)',
-                  }}
-                />
-              </div>
-
-              {/* Barre d'information sous la vidéo */}
-              <div
-                style={{
-                  padding: '1.25rem 1.5rem',
-                  borderTop: '1px solid var(--color-border)',
-                  backgroundColor: 'rgba(22, 22, 22, 0.9)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                }}
-              >
-                <div>
-                  <p
-                    style={{
-                      fontFamily: 'var(--font-display)',
-                      fontSize: 'var(--text-body)',
-                      fontWeight: 700,
-                      color: 'var(--color-cream)',
-                      letterSpacing: 'var(--tracking-wide)',
-                      textTransform: 'uppercase',
-                    }}
-                  >
-                    SUSHI SENSATION
-                  </p>
-                  <p
-                    style={{
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: 'var(--text-caption)',
-                      color: 'var(--color-accent)',
-                      letterSpacing: 'var(--tracking-wider)',
-                      textTransform: 'uppercase',
-                      marginTop: '0.125rem',
-                    }}
-                  >
-                    SITE WEB
-                  </p>
-                </div>
-              </div>
-            </div>
+            <span className="type-label" style={{ display: 'block', marginBottom: '0.75rem' }}>
+              Ce qu’on fait
+            </span>
+            <ul className="hero-services" aria-label="Nos services principaux">
+              {HERO_SERVICES.map((service, i) => (
+                <li key={service.href}>
+                  <Link href={service.href} className="hero-service-link">
+                    <span className="hero-service-num" aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span className="hero-service-label">{service.label}</span>
+                    <span className="hero-service-arrow" aria-hidden="true">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link href="/services" className="btn-link" id="hero-all-services" style={{ marginTop: '1.25rem' }}>
+              Voir tous nos services
+              <span aria-hidden="true" style={{ marginLeft: '0.25rem' }}>→</span>
+            </Link>
           </div>
         </div>
       </div>
 
       <style>{`
+        .hero-services {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          border-top: 1px solid var(--color-border);
+        }
+        .hero-service-link {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          min-height: 52px;
+          padding-block: 0.75rem;
+          border-bottom: 1px solid var(--color-border);
+          color: var(--color-cream);
+          text-decoration: none;
+          font-family: var(--font-display);
+          font-size: clamp(1rem, 1.3vw, 1.125rem);
+          font-weight: 600;
+          transition: color 0.25s ease, padding-left 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .hero-service-num {
+          font-family: var(--font-mono);
+          font-size: var(--text-caption);
+          letter-spacing: var(--tracking-wider);
+          color: var(--color-accent);
+        }
+        .hero-service-label { flex: 1; }
+        .hero-service-arrow {
+          color: var(--color-cream-muted);
+          transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
+        }
+        @media (hover: hover) {
+          .hero-service-link:hover { padding-left: 0.375rem; }
+          .hero-service-link:hover .hero-service-arrow { color: var(--color-accent); transform: translateX(4px); }
+        }
         /* Tablette : passe en colonne unique dès ≤ 1024px */
         @media (max-width: 1024px) {
           .hero-grid {
@@ -405,14 +372,15 @@ export default function HeroSection() {
             gap: 3rem !important;
           }
           .hero-left, .hero-right {
-            grid-column: span 12 !important;
+            grid-column: 1 / -1 !important;
           }
         }
         /* Mobile : réduit les paddings verticaux du Hero */
         @media (max-width: 768px) {
           .hero-grid {
-            gap: 2rem !important;
+            gap: 2.5rem !important;
           }
+          .hero-scroll-hint { display: none !important; }
         }
       `}</style>
 
@@ -420,6 +388,7 @@ export default function HeroSection() {
       <div
         ref={scrollHintRef}
         aria-hidden="true"
+        className="hero-scroll-hint"
         style={{
           position: 'absolute',
           bottom: '2.5rem',

@@ -34,6 +34,8 @@ export interface MotionVideo {
   duration: number; // in seconds
   uploadDate: string;
   jsonLdDescription: string;
+  /** Une ligne, affichée sur l'accueil */
+  tagline?: string;
 }
 
 export interface Project {
@@ -44,6 +46,8 @@ export interface Project {
   location?: string;
   year?: string;
   description: string;
+  /** Une ligne, affichée sur l'accueil */
+  tagline?: string;
   slug: string;
   video?: string;
   videoOrientation?: 'horizontal' | 'vertical';
@@ -65,6 +69,8 @@ export interface MethodStep {
   number: string;
   title: string;
   description: string;
+  /** Une ligne, affichée sur l'accueil */
+  short?: string;
 }
 
 export interface Technology {

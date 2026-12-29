@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { TECHNOLOGIES } from '@/lib/data';
+import IntroSection from '@/components/sections/IntroSection';
 
 export const metadata: Metadata = {
   title: 'À propos — Digitech Web',
@@ -34,6 +35,9 @@ export default function AProposPage() {
           </p>
         </div>
       </section>
+
+      {/* Approche — « Le digital, pensé autrement » (anciennement sur l'accueil) */}
+      <IntroSection />
 
       {/* Fondateur */}
       <section
@@ -211,41 +215,28 @@ export default function AProposPage() {
         ];
       */}
 
-      {/* Technologies */}
+      {/* Outils — une ligne discrète */}
       <section
         id="technologies-about"
-        aria-label="Technologies maîtrisées"
+        aria-label="Nos outils"
         style={{
-          paddingBlock: 'var(--section-md)',
+          paddingBlock: 'clamp(2rem, 4vw, 3rem)',
           paddingInline: 'var(--grid-gutter)',
           borderBottom: '1px solid var(--color-border)',
         }}
       >
-        <div style={{ maxWidth: 'var(--container)', margin: '0 auto' }}>
-          <span className="type-label" style={{ display: 'block', marginBottom: '1.5rem' }}>
-            Technologies
-          </span>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
-            {TECHNOLOGIES.map((tech) => (
-              <span
-                key={tech.name}
-                style={{
-                  fontFamily: 'var(--font-body)',
-                  fontSize: 'var(--text-body)',
-                  color: 'var(--color-cream-dim)',
-                  border: '1px solid var(--color-border)',
-                  borderRadius: 'var(--radius-full)',
-                  padding: '0.5rem 1.25rem',
-                  transition: 'border-color 0.25s, color 0.25s',
-                }}
-                className="tech-pill"
-              >
-                {tech.name}
-              </span>
-            ))}
-          </div>
-          <style>{`.tech-pill:hover { border-color: var(--color-accent) !important; color: var(--color-cream) !important; }`}</style>
-        </div>
+        <p
+          style={{
+            maxWidth: 'var(--container)',
+            margin: '0 auto',
+            fontSize: 'var(--text-small)',
+            lineHeight: 1.6,
+            color: 'var(--color-cream-dim)',
+          }}
+        >
+          <span style={{ color: 'var(--color-cream)' }}>Nos outils :</span>{' '}
+          {TECHNOLOGIES.map((tech) => tech.name).join(', ')}…
+        </p>
       </section>
 
       {/* CTA */}

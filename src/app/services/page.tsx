@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { SERVICES } from '@/lib/data';
 import Link from 'next/link';
 import MotionServiceShowcase from '@/components/ui/MotionServiceShowcase';
+import MethodSection from '@/components/sections/MethodSection';
+import GuaranteesSection from '@/components/sections/GuaranteesSection';
 
 export const metadata: Metadata = {
   title: 'Nos Services — Digitech Web',
@@ -131,6 +133,10 @@ export default function ServicesPage() {
           ))}
         </div>
       </section>
+
+      {/* Méthode détaillée et engagements (version courte sur l'accueil) */}
+      <MethodSection />
+      <GuaranteesSection />
 
       {/* CTA */}
       <section
