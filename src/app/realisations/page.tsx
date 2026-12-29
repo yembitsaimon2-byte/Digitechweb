@@ -113,7 +113,12 @@ export default function RealisationsPage() {
                   <p className="type-body" style={{ color: 'var(--color-cream-dim)', marginBottom: '2rem', maxWidth: '40ch' }}>
                     {project.description}
                   </p>
-                  {project.video || (project.images && project.images.length > 0) ? (
+                  {project.linkExternal && project.url ? (
+                    <a href={project.url} target="_blank" rel="noopener noreferrer" className="btn-link" data-cursor="project">
+                      Voir le projet <span aria-hidden="true">↗</span>
+                      <span className="sr-only"> (nouvel onglet)</span>
+                    </a>
+                  ) : project.video || (project.images && project.images.length > 0) ? (
                     <Link href={`/realisations/${project.slug}`} className="btn-link" data-cursor="project">
                       Voir le projet <span aria-hidden="true">→</span>
                     </Link>

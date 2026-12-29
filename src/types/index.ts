@@ -23,10 +23,10 @@ export interface Service {
 export interface MotionVideo {
   id: string;
   title: string;
-  category: 'Motion design';
+  category: string;
   slug: string;
   teaserMp4: string;
-  teaserWebm: string;
+  teaserWebm?: string;
   fullMp4: string;
   posterJpg: string;
   posterWebp: string;
@@ -60,6 +60,8 @@ export interface Project {
   placeholder?: boolean;
   status?: 'published' | 'draft';
   url?: string;
+  /** « Voir le projet » ouvre `url` dans un nouvel onglet au lieu de l'étude de cas */
+  linkExternal?: boolean;
   challenge?: string;
   solution?: string;
   technologies?: string[];

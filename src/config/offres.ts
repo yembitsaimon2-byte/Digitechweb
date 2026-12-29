@@ -49,7 +49,7 @@ export function getWhatsAppUrl(message: string): string {
 export const WHATSAPP_MESSAGES = {
   hero: 'Bonjour Digitech Web, je souhaite un projet pour mon activité : ',
   ctaFinal: 'Bonjour Digitech Web, je souhaite un projet pour mon activité : ',
-  floating: 'Bonjour Digitech Web, je souhaite discuter d’un projet.',
+  floating: 'Bonjour Digitech Web, je souhaite parler de mon projet.',
   formuleVitrine: 'Bonjour Digitech Web, je suis intéressé par la formule Site web vitrine. Mon activité : ',
   formuleBoutique: 'Bonjour Digitech Web, je suis intéressé par la formule Boutique en ligne. Je vends : ',
   formuleSurMesure: "Bonjour Digitech Web, j'ai besoin d'un outil sur mesure pour : ",

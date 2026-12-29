@@ -259,7 +259,7 @@ export default function MotionSection() {
                   poster={video.posterJpg}
                   className="motion-card-media motion-card-video"
                 >
-                  <source src={video.teaserWebm} type="video/webm" />
+                  {video.teaserWebm && <source src={video.teaserWebm} type="video/webm" />}
                   <source src={video.teaserMp4} type="video/mp4" />
                 </video>
 

@@ -84,7 +84,7 @@ export default function MotionRealisationsShowcase() {
                 zIndex: 2,
               }}
             >
-              <source src={video.teaserWebm} type="video/webm" />
+              {video.teaserWebm && <source src={video.teaserWebm} type="video/webm" />}
               <source src={video.teaserMp4} type="video/mp4" />
             </video>
 
@@ -149,7 +149,7 @@ export default function MotionRealisationsShowcase() {
                   marginBottom: '0.25rem',
                 }}
               >
-                Motion design
+                {video.category}
               </span>
               <h3
                 style={{
@@ -174,9 +174,12 @@ export default function MotionRealisationsShowcase() {
       />
 
       <style>{`
+        @media (min-width: 1024px) {
+          .realisations-motion-grid { grid-template-columns: repeat(4, 1fr) !important; }
+        }
         .realisations-motion-grid {
           display: grid;
-          grid-template-columns: repeat(3, 1fr);
+          grid-template-columns: repeat(2, 1fr);
           gap: 1.5rem;
         }
 

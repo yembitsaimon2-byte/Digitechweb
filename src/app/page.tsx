@@ -6,7 +6,7 @@ import HowWeWorkSection from '@/components/sections/HowWeWorkSection';
 import AboutSection from '@/components/sections/AboutSection';
 import TestimonialsSection from '@/components/sections/TestimonialsSection';
 import CtaSection from '@/components/sections/CtaSection';
-import { SITE_URL } from '@/lib/data';
+import { SITE_URL, MOTION_VIDEOS } from '@/lib/data';
 
 const HOME_TITLE = 'Digitech Web — Sites web, boutiques en ligne et logiciels sur mesure';
 const HOME_DESCRIPTION =
@@ -37,35 +37,15 @@ export const metadata: Metadata = {
 
 const videoObjectsLd = {
   '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'VideoObject',
-      name: 'MillionBuild — Motion design',
-      description: "Vidéo motion design présentant l'application MillionBuild de commande de matériaux de construction.",
-      thumbnailUrl: `${SITE_URL}/videos/millionbuild-poster.jpg`,
-      uploadDate: '2026-10-31T00:00:00+00:00',
-      duration: 'PT47S',
-      contentUrl: `${SITE_URL}/videos/millionbuild-full.mp4`,
-    },
-    {
-      '@type': 'VideoObject',
-      name: 'SAB Service — Motion design',
-      description: 'Vidéo motion design présentant SAB Service, accompagnement administratif pour étudiants et professionnels.',
-      thumbnailUrl: `${SITE_URL}/videos/sab-service-poster.jpg`,
-      uploadDate: '2026-10-31T00:00:00+00:00',
-      duration: 'PT59S',
-      contentUrl: `${SITE_URL}/videos/sab-service-full.mp4`,
-    },
-    {
-      '@type': 'VideoObject',
-      name: 'Shopishap — Motion design',
-      description: 'Vidéo motion design présentant Shopishap, plateforme de création de boutiques en ligne.',
-      thumbnailUrl: `${SITE_URL}/videos/shopishap-poster.jpg`,
-      uploadDate: '2026-10-31T00:00:00+00:00',
-      duration: 'PT23S',
-      contentUrl: `${SITE_URL}/videos/shopishap-full.mp4`,
-    },
-  ],
+  '@graph': MOTION_VIDEOS.map((video) => ({
+    '@type': 'VideoObject',
+    name: `${video.title} — ${video.category}`,
+    description: video.jsonLdDescription,
+    thumbnailUrl: `${SITE_URL}${video.posterJpg}`,
+    uploadDate: `${video.uploadDate}T00:00:00+00:00`,
+    duration: `PT${video.duration}S`,
+    contentUrl: `${SITE_URL}${video.fullMp4}`,
+  })),
 };
 
 /**

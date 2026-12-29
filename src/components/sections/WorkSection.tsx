@@ -307,7 +307,7 @@ export default function WorkSection() {
             padding-bottom: 0;
           }
           .work-rail > * { flex: none; }
-          .work-rail--videos { max-width: 980px; }
+          .work-rail--videos { grid-template-columns: repeat(4, 1fr); }
         }
       `}</style>
     </section>
@@ -318,24 +318,46 @@ function SitesGrid() {
   const projects = PROJECTS.filter((p) => p.status !== 'draft');
   return (
     <div className="work-rail">
-      {projects.map((project) => (
-        <Link
-          key={project.id}
-          href={`/realisations/${project.slug}`}
-          className="work-card"
-          data-cursor="project"
-          aria-label={`${project.title} : ${project.tagline ?? project.category}`}
-        >
-          <div className="work-card-visual">
-            <ProjectVisual project={project} />
-          </div>
-          <div className="work-card-body">
-            <span className="work-card-cat">{project.category}</span>
-            <h3 className="work-card-title">{project.title}</h3>
-            <p className="work-card-line">{project.tagline ?? project.description}</p>
-          </div>
-        </Link>
-      ))}
+      {projects.map((project) => {
+        const body = (
+          <>
+            <div className="work-card-visual">
+              <ProjectVisual project={project} />
+            </div>
+            <div className="work-card-body">
+              <span className="work-card-cat">{project.category}</span>
+              <h3 className="work-card-title">{project.title}</h3>
+              <p className="work-card-line">{project.tagline ?? project.description}</p>
+            </div>
+          </>
+        );
+        const label = `${project.title} : ${project.tagline ?? project.category}`;
+        return project.linkExternal && project.url ? (
+          <a
+            key={project.id}
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="work-card"
+            data-cursor="project"
+            aria-label={`${label} (nouvel onglet)`}
+          >
+            {body}
+          </a>
+        ) : (
+          <Link
+            key={project.id}
+            href={`/realisations/${project.slug}`}
+            className="work-card"
+            data-cursor="project"
+            aria-label={label}
+          >
+            {body}
+          </Link>
+        );
+      })}
+      {/* Carte « portfolio » seulement pour compléter une rangée de 3 */}
+      {projects.length % 3 !== 0 && (
       <Link href="/realisations" className="work-card work-card-more" aria-label="Voir toutes les réalisations">
         <div
           style={{
@@ -356,6 +378,7 @@ function SitesGrid() {
           </span>
         </div>
       </Link>
+      )}
     </div>
   );
 }
@@ -405,7 +428,7 @@ function VideosGrid({ onOpen }: { onOpen: (i: number) => void }) {
             preload="none"
             aria-hidden="true"
           >
-            <source src={video.teaserWebm} type="video/webm" />
+            {video.teaserWebm && <source src={video.teaserWebm} type="video/webm" />}
             <source src={video.teaserMp4} type="video/mp4" />
           </video>
           <span className="work-video-shade" />
@@ -416,7 +439,7 @@ function VideosGrid({ onOpen }: { onOpen: (i: number) => void }) {
           </span>
           </span>
           <span className="work-card-body">
-            <span className="work-card-cat">Motion design</span>
+            <span className="work-card-cat">{video.category}</span>
             <span className="work-card-title">{video.title}</span>
             <span className="work-card-line">{video.tagline}</span>
           </span>

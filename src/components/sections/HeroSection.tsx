@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { gsap } from '@/lib/gsap';
 import { getWhatsAppUrl, WHATSAPP_MESSAGES } from '@/config/offres';
 import { trackWhatsAppClick } from '@/lib/tracking';
+import HeroReel from '@/components/ui/HeroReel';
 
 // Three.js canvas — chargé dynamiquement (no SSR)
 const HeroCanvas = dynamic(() => import('@/components/three/HeroCanvas'), {
@@ -21,16 +22,17 @@ const HERO_SERVICES = [
 
 /**
  * HeroSection — Section principale de la page d'accueil.
- * Titre, sous-titre, 2 CTAs, 4 services clés, canvas WebGL en fond.
+ * Titre, sous-titre, 2 CTAs, 4 services clés, démo vidéo BOBA CASA,
+ * canvas WebGL en fond.
  */
 export default function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const labelRef = useRef<HTMLSpanElement>(null);
   const line1Ref = useRef<HTMLSpanElement>(null);
   const line2Ref = useRef<HTMLSpanElement>(null);
   const line3Ref = useRef<HTMLSpanElement>(null);
   const subtitleRef = useRef<HTMLParagraphElement>(null);
   const ctasRef = useRef<HTMLDivElement>(null);
+  const servicesRef = useRef<HTMLDivElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
   const scrollHintRef = useRef<HTMLDivElement>(null);
 
@@ -49,17 +51,25 @@ export default function HeroSection() {
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
+    const animated = [
+      line1Ref.current,
+      line2Ref.current,
+      line3Ref.current,
+      subtitleRef.current,
+      ctasRef.current,
+      servicesRef.current,
+      mediaRef.current,
+      scrollHintRef.current,
+    ];
+    if (prefersReduced) {
+      // Sans animation : tout est affiché directement
+      gsap.set(animated, { opacity: 1, y: 0 });
+      return;
+    }
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ delay: 0.3 });
 
-      tl.fromTo(
-        labelRef.current,
-        { opacity: 0, y: 10 },
-        { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' },
-        0
-      );
       tl.fromTo(
         line1Ref.current,
         { y: '110%', opacity: 0 },
@@ -91,9 +101,16 @@ export default function HeroSection() {
         0.8
       );
       tl.fromTo(
+        servicesRef.current,
+        { opacity: 0, y: 16 },
+        { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' },
+        0.95
+      );
+      // Transform seul : l'image d'attente est peinte tout de suite (meilleur LCP)
+      tl.fromTo(
         mediaRef.current,
-        { opacity: 0, y: 25 },
-        { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out' },
+        { y: 25 },
+        { y: 0, duration: 0.9, ease: 'power3.out' },
         0.5
       );
       tl.fromTo(
@@ -175,16 +192,7 @@ export default function HeroSection() {
           className="hero-grid"
         >
           {/* Colonne gauche — Texte */}
-          <div style={{ gridColumn: 'span 7' }} className="hero-left">
-            {/* Label */}
-            <span
-              ref={labelRef}
-              className="type-label"
-              style={{ display: 'block', marginBottom: '2rem', opacity: 0 }}
-            >
-              Studio digital
-            </span>
-
+          <div className="hero-left">
             {/* Titre principal — coupé en deux lignes fluides pour l'animation GSAP */}
             <h1
               className="type-display"
@@ -299,15 +307,8 @@ export default function HeroSection() {
             </div>
           </div>
 
-          {/* Colonne droite — 4 services clés */}
-          <div
-            ref={mediaRef}
-            style={{ gridColumn: '9 / span 4', opacity: 0 }}
-            className="hero-right"
-          >
-            <span className="type-label" style={{ display: 'block', marginBottom: '0.75rem' }}>
-              Ce qu’on fait
-            </span>
+          {/* 4 services clés */}
+          <div ref={servicesRef} className="hero-services-wrap" style={{ opacity: 0 }}>
             <ul className="hero-services" aria-label="Nos services principaux">
               {HERO_SERVICES.map((service, i) => (
                 <li key={service.href}>
@@ -315,55 +316,69 @@ export default function HeroSection() {
                     <span className="hero-service-num" aria-hidden="true">
                       {String(i + 1).padStart(2, '0')}
                     </span>
-                    <span className="hero-service-label">{service.label}</span>
-                    <span className="hero-service-arrow" aria-hidden="true">→</span>
+                    {service.label}
                   </Link>
                 </li>
               ))}
             </ul>
-            <Link href="/services" className="btn-link" id="hero-all-services" style={{ marginTop: '1.25rem' }}>
+            <Link href="/services" className="btn-link" id="hero-all-services">
               Voir tous nos services
               <span aria-hidden="true" style={{ marginLeft: '0.25rem' }}>→</span>
             </Link>
+          </div>
+
+          {/* Colonne droite — démo vidéo BOBA CASA */}
+          <div ref={mediaRef} className="hero-right">
+            <HeroReel />
           </div>
         </div>
       </div>
 
       <style>{`
+        .hero-grid {
+          grid-template-areas:
+            'copy copy copy copy copy copy copy media media media media media'
+            'serv serv serv serv serv serv serv media media media media media';
+          row-gap: 2.25rem !important;
+        }
+        .hero-left { grid-area: copy; align-self: end; }
+        .hero-services-wrap { grid-area: serv; align-self: start; }
+        .hero-right { grid-area: media; display: flex; justify-content: center; }
         .hero-services {
           list-style: none;
-          margin: 0;
+          margin: 0 0 1rem;
           padding: 0;
-          border-top: 1px solid var(--color-border);
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.5rem;
         }
         .hero-service-link {
-          display: flex;
+          display: inline-flex;
           align-items: center;
-          gap: 1rem;
-          min-height: 52px;
-          padding-block: 0.75rem;
-          border-bottom: 1px solid var(--color-border);
+          gap: 0.5rem;
+          min-height: 40px;
+          padding: 0.45rem 0.9rem;
+          border-radius: var(--radius-full);
+          border: 1px solid var(--color-border-strong);
           color: var(--color-cream);
           text-decoration: none;
           font-family: var(--font-display);
-          font-size: clamp(1rem, 1.3vw, 1.125rem);
+          font-size: 0.875rem;
           font-weight: 600;
-          transition: color 0.25s ease, padding-left 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .hero-service-num {
           font-family: var(--font-mono);
-          font-size: var(--text-caption);
+          font-size: 0.6875rem;
           letter-spacing: var(--tracking-wider);
           color: var(--color-accent);
         }
-        .hero-service-label { flex: 1; }
-        .hero-service-arrow {
-          color: var(--color-cream-muted);
-          transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease;
-        }
         @media (hover: hover) {
-          .hero-service-link:hover { padding-left: 0.375rem; }
-          .hero-service-link:hover .hero-service-arrow { color: var(--color-accent); transform: translateX(4px); }
+          .hero-service-link:hover {
+            border-color: rgba(200, 240, 74, 0.5);
+            background-color: rgba(200, 240, 74, 0.06);
+            transform: translateY(-2px);
+          }
         }
         /* Tablette : passe en colonne unique dès ≤ 1024px */
         @media (max-width: 1024px) {
@@ -371,7 +386,10 @@ export default function HeroSection() {
             grid-template-columns: 1fr !important;
             gap: 3rem !important;
           }
-          .hero-left, .hero-right {
+          .hero-grid {
+            grid-template-areas: 'copy' 'media' 'serv';
+          }
+          .hero-left, .hero-right, .hero-services-wrap {
             grid-column: 1 / -1 !important;
           }
         }

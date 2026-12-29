@@ -147,6 +147,21 @@ export const SERVICES: Service[] = [
    ============================================================ */
 export const MOTION_VIDEOS: MotionVideo[] = [
   {
+    id: 'motion-04',
+    title: 'BOBA CASA',
+    category: 'Démo site + vidéo promo',
+    slug: 'boba-casa',
+    tagline: 'Site de démonstration d\'un bar à bubble tea : chaque saveur repeint tout le site.',
+    teaserMp4: '/videos/boba-casa-reel.mp4',
+    fullMp4: '/videos/boba-casa-reel.mp4',
+    posterJpg: '/videos/boba-casa-reel-poster.jpg',
+    posterWebp: '/videos/boba-casa-reel-poster.webp',
+    posterAvif: '/videos/boba-casa-reel-poster.avif',
+    duration: 35,
+    uploadDate: '2026-12-28',
+    jsonLdDescription: 'Site de démonstration d\'un bar à bubble tea : chaque saveur repeint tout le site.',
+  },
+  {
     id: 'motion-01',
     title: 'MillionBuild',
     category: 'Motion design',
@@ -197,6 +212,23 @@ export const MOTION_VIDEOS: MotionVideo[] = [
 ];
 
 export const PROJECTS: Project[] = [
+  {
+    id: 'project-06',
+    number: '06',
+    title: 'Bedi Event',
+    category: 'Portfolio événementiel',
+    location: 'Casablanca, Maroc',
+    year: '2026',
+    description:
+      'Portfolio immersif d\'un organisateur de showcases à Casablanca : chronologie des soirées, galerie et concours DJ.',
+    tagline:
+      'Portfolio immersif d\'un organisateur de showcases à Casablanca : chronologie des soirées, galerie et concours DJ.',
+    slug: 'bedi-event',
+    images: ['/projects/bedi-event/bedi-event-1440.webp'],
+    url: 'https://bedi-event-portfolio.vercel.app',
+    linkExternal: true,
+    status: 'published',
+  },
   {
     id: 'project-05',
     number: '05',
