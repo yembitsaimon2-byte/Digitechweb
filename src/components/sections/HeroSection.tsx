@@ -67,8 +67,15 @@ export default function HeroSection() {
       return;
     }
 
+    // Écran de chargement (public/digitech-loader.js) encore affiché ? On attend sa fin.
+    // S'il n'est pas affiché (déjà vu pendant la visite, ou déjà terminé), l'entrée démarre tout de suite.
+    const loader = document.getElementById('dw-loader');
+    const loaderActive = !!loader && loader.childElementCount > 0 && loader.style.display !== 'none';
+    let tl: gsap.core.Timeline | null = null;
+    const start = () => tl?.play();
+
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ delay: 0.3 });
+      tl = gsap.timeline({ delay: 0.3, paused: loaderActive });
 
       tl.fromTo(
         line1Ref.current,
@@ -121,7 +128,12 @@ export default function HeroSection() {
       );
     }, sectionRef);
 
-    return () => ctx.revert();
+    if (loaderActive) window.addEventListener('dw-loader-fini', start, { once: true });
+
+    return () => {
+      window.removeEventListener('dw-loader-fini', start);
+      ctx.revert();
+    };
   }, []);
 
   return (

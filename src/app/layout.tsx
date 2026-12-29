@@ -178,6 +178,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="noise-overlay">
+        {/* Écran de chargement 3D : chargé avant tout le reste, réutilise ce div sans jamais le retirer du DOM */}
+        <div id="dw-loader" suppressHydrationWarning dangerouslySetInnerHTML={{ __html: '' }} />
+        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
+        <script src="/digitech-loader.js" />
         <Providers>
           <CustomCursor />
           <Navbar />

@@ -38,7 +38,17 @@ export function useLenis() {
     gsap.ticker.add(updateLenis);
     gsap.ticker.lagSmoothing(0);
 
+    // Écran de chargement (public/digitech-loader.js) affiché : pas de défilement avant sa fin
+    const loader = document.getElementById('dw-loader');
+    const loaderActive = !!loader && loader.childElementCount > 0 && loader.style.display !== 'none';
+    const resume = () => lenisInstance?.start();
+    if (loaderActive) {
+      lenisInstance.stop();
+      window.addEventListener('dw-loader-fini', resume, { once: true });
+    }
+
     return () => {
+      window.removeEventListener('dw-loader-fini', resume);
       gsap.ticker.remove(updateLenis);
       lenisInstance?.destroy();
       lenisInstance = null;
