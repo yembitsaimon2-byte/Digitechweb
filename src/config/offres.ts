@@ -56,23 +56,7 @@ export const WHATSAPP_MESSAGES = {
   advice: 'Bonjour Digitech Web, je souhaite être conseillé sur la formule adaptée à mon activité.',
 } as const;
 
-/**
- * Mapping Pays (ISO 2 lettres) vers Devise
- * - MA -> MAD
- * - CEMAC & UEMOA -> FCFA
- * - Reste du monde / inconnu -> EUR
- */
-export const CEMAC_COUNTRIES = ['CM', 'CF', 'TD', 'CG', 'GQ', 'GA'] as const;
-export const UEMOA_COUNTRIES = ['BJ', 'BF', 'CI', 'GW', 'ML', 'NE', 'SN', 'TG'] as const;
-export const FCFA_COUNTRIES: readonly string[] = [...CEMAC_COUNTRIES, ...UEMOA_COUNTRIES];
-
-export function resolveCurrencyFromCountry(countryCode?: string | null): CurrencyCode {
-  if (!countryCode) return 'EUR';
-  const code = countryCode.trim().toUpperCase();
-  if (code === 'MA') return 'MAD';
-  if (FCFA_COUNTRIES.includes(code)) return 'FCFA';
-  return 'EUR';
-}
+/* Correspondance pays -> monnaie : voir src/lib/geo.ts */
 
 /**
  * Configuration des 3 Formules
@@ -117,9 +101,9 @@ export const OFFERS_CONFIG = {
       startingPricePrefix: 'À partir de',
       isCustomQuote: false,
       prices: {
-        MAD: '3 000 MAD',
-        FCFA: '180 000 FCFA',
-        EUR: '280 €',
+        MAD: '2 500 MAD',
+        FCFA: '150 000 FCFA',
+        EUR: '230 €',
       },
       deliveryTime: 'Livré en 2 à 3 semaines',
       features: [

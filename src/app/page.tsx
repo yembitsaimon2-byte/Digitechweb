@@ -10,7 +10,7 @@ import { SITE_URL, MOTION_VIDEOS } from '@/lib/data';
 
 const HOME_TITLE = 'Digitech Web — Sites web, boutiques en ligne et logiciels sur mesure';
 const HOME_DESCRIPTION =
-  'On crée le site qui fait vendre ton business : sites web, boutiques en ligne et logiciels sur mesure, à partir de 3 000 DH, avec un devis clair et sans surprise.';
+  'On crée le site qui fait vendre ton business : sites web, boutiques en ligne et logiciels sur mesure, à partir de 2 500 DH, avec un devis clair et sans surprise.';
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },

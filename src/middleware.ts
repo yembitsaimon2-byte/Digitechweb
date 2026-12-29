@@ -1,40 +1,27 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { resolveCurrencyFromCountry, type CurrencyCode } from './config/offres';
+import { COUNTRY_COOKIE } from './lib/geo';
 
 /**
- * Middleware léger pour initialiser la devise selon le pays (en-tête Vercel x-vercel-ip-country)
- * Ne réécrit pas la page et ne la rend pas dynamique (la page d'accueil reste statique).
+ * Recopie le pays détecté par Vercel (en-tête x-vercel-ip-country) dans le cookie dw_country.
+ * Le script inline du layout en déduit la monnaie et l'indicatif avant le premier affichage.
+ * Ne réécrit pas la page et ne la rend pas dynamique (les pages restent statiques).
+ * Sans en-tête (local, autre hébergeur) : rien n'est posé, le navigateur sert de repli.
  */
 export function middleware(request: NextRequest) {
-  // Support du paramètre de test ?devise=MAD|FCFA|EUR
-  const deviseParam = request.nextUrl.searchParams.get('devise');
-  let forcedCurrency: CurrencyCode | null = null;
-  if (deviseParam) {
-    const upper = deviseParam.trim().toUpperCase();
-    if (upper === 'MAD' || upper === 'FCFA' || upper === 'EUR') {
-      forcedCurrency = upper as CurrencyCode;
-    }
-  }
-
-  const hasCookie = request.cookies.has('dw_currency');
-
-  // Si le cookie existe déjà et qu'aucune devise n'est forcée dans l'URL, ne pas écraser
-  if (hasCookie && !forcedCurrency) {
-    return NextResponse.next();
-  }
-
-  // Détermination de la devise : paramètre forcé > pays Vercel > reste/inconnu -> EUR
-  const country = request.headers.get('x-vercel-ip-country');
-  const currency: CurrencyCode = forcedCurrency || resolveCurrencyFromCountry(country);
-
   const response = NextResponse.next();
+  const header = request.headers.get('x-vercel-ip-country');
+  const country = header && /^[A-Za-z]{2}$/.test(header) ? header.toUpperCase() : null;
 
-  response.cookies.set('dw_currency', currency, {
-    maxAge: 30 * 24 * 60 * 60, // 30 jours
-    path: '/',
-    sameSite: 'lax',
-  });
+  if (country && request.cookies.get(COUNTRY_COOKIE)?.value !== country) {
+    response.cookies.set(COUNTRY_COOKIE, country, {
+      maxAge: 30 * 24 * 60 * 60, // 30 jours
+      path: '/',
+      sameSite: 'lax',
+    });
+  }
+  // Ancien cookie de devise posé automatiquement : remplacé par dw_country + le choix mémorisé du visiteur
+  if (request.cookies.has('dw_currency')) response.cookies.delete('dw_currency');
 
   return response;
 }
@@ -42,12 +29,8 @@ export function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     /*
-     * Matcher ciblant uniquement les pages HTML.
-     * Exclut expressément :
-     * - api routes
-     * - _next/static (fichiers statiques JS/CSS)
-     * - _next/image (optimisation d'images)
-     * - fichiers avec extensions (favicon, sitemap, robots, images, vidéos, etc.)
+     * Pages HTML uniquement. Exclut : api, _next/static, _next/image et les fichiers
+     * avec extension (favicon, sitemap, robots, images, vidéos, scripts…).
      */
     '/((?!api|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|.*\\.(?:png|jpg|jpeg|gif|webp|avif|svg|mp4|webm|ico|css|js|txt|xml)$).*)',
   ],

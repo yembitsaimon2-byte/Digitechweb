@@ -1,3 +1,4 @@
+import { geoInitScript } from '@/lib/geo';
 import type { Metadata, Viewport } from 'next';
 import { Syne, Inter } from 'next/font/google';
 import './globals.css';
@@ -117,37 +118,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <head>
-        {/* Détection immédiate de la devise sans clignotement */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){
-              try {
-                var p = new URLSearchParams(window.location.search);
-                var cur = p.get('devise');
-                if (cur) cur = cur.toUpperCase();
-                if (cur !== 'MAD' && cur !== 'FCFA' && cur !== 'EUR') {
-                  cur = null;
-                  var ck = document.cookie.split(';');
-                  for (var i = 0; i < ck.length; i++) {
-                    var c = ck[i].trim();
-                    if (c.indexOf('dw_currency=') === 0) {
-                      cur = c.substring(12).toUpperCase();
-                      break;
-                    }
-                  }
-                }
-                if (cur === 'MAD' || cur === 'FCFA' || cur === 'EUR') {
-                  document.documentElement.setAttribute('data-currency', cur);
-                  document.cookie = 'dw_currency=' + cur + '; path=/; max-age=2592000; SameSite=Lax';
-                } else {
-                  document.documentElement.setAttribute('data-currency', 'MAD');
-                }
-              } catch (e) {
-                document.documentElement.setAttribute('data-currency', 'MAD');
-              }
-            })();`,
-          }}
-        />
+        {/* Monnaie + pays du visiteur posés avant l'affichage (aucun saut de prix) */}
+        <script dangerouslySetInnerHTML={{ __html: geoInitScript() }} />
         <link
           rel="alternate"
           type="application/rss+xml"

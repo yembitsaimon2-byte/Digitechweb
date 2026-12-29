@@ -12,6 +12,7 @@ import {
   type CurrencyCode,
 } from '@/config/offres';
 import { trackWhatsAppClick } from '@/lib/tracking';
+import { CURRENCY_CHOICE_KEY } from '@/lib/geo';
 
 export default function OffersSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -69,7 +70,12 @@ export default function OffersSection() {
     setActiveCurrency(newCurrency);
     if (typeof document !== 'undefined') {
       document.documentElement.setAttribute('data-currency', newCurrency);
-      document.cookie = `dw_currency=${newCurrency}; path=/; max-age=2592000; SameSite=Lax`;
+      // Choix du visiteur : mémorisé et prioritaire sur le pays détecté
+      try {
+        localStorage.setItem(CURRENCY_CHOICE_KEY, newCurrency);
+      } catch {
+        /* stockage indisponible */
+      }
     }
   };
 
@@ -203,45 +209,18 @@ export default function OffersSection() {
             role="group"
             aria-label="Sélectionner la devise"
           >
-            {(Object.keys(CURRENCIES) as CurrencyCode[]).map((code) => {
-              const isSelected = activeCurrency === code;
-              return (
-                <button
-                  key={code}
-                  type="button"
-                  onClick={() => handleCurrencyChange(code)}
-                  aria-pressed={isSelected}
-                  style={{
-                    minHeight: '44px',
-                    minWidth: '58px',
-                    padding: '0.5rem 1.125rem',
-                    borderRadius: 'var(--radius-full)',
-                    border: 'none',
-                    backgroundColor: isSelected ? 'var(--color-surface-high)' : 'transparent',
-                    color: isSelected ? 'var(--color-accent)' : 'var(--color-cream-dim)',
-                    fontFamily: 'var(--font-body)',
-                    fontSize: '0.875rem',
-                    fontWeight: isSelected ? 600 : 500,
-                    letterSpacing: '0.02em',
-                    cursor: 'pointer',
-                    transition: 'all 0.2s ease',
-                    boxShadow: isSelected ? '0 2px 8px rgba(0, 0, 0, 0.4)' : 'none',
-                  }}
-                  onMouseEnter={(e) => {
-                    if (!isSelected) {
-                      e.currentTarget.style.color = 'var(--color-cream)';
-                    }
-                  }}
-                  onMouseLeave={(e) => {
-                    if (!isSelected) {
-                      e.currentTarget.style.color = 'var(--color-cream-dim)';
-                    }
-                  }}
-                >
-                  {CURRENCIES[code].symbol}
-                </button>
-              );
-            })}
+            {(Object.keys(CURRENCIES) as CurrencyCode[]).map((code) => (
+              <button
+                key={code}
+                type="button"
+                className="currency-btn"
+                data-cur={code}
+                onClick={() => handleCurrencyChange(code)}
+                aria-pressed={activeCurrency === code}
+              >
+                {CURRENCIES[code].symbol}
+              </button>
+            ))}
           </div>
         </div>
 
@@ -386,6 +365,31 @@ export default function OffersSection() {
       </div>
 
       <style>{`
+        /* Bouton actif piloté par html[data-currency] : juste dès le premier affichage */
+        .currency-btn {
+          min-height: 44px;
+          min-width: 58px;
+          padding: 0.5rem 1.125rem;
+          border-radius: var(--radius-full);
+          border: none;
+          background-color: transparent;
+          color: var(--color-cream-dim);
+          font-family: var(--font-body);
+          font-size: 0.875rem;
+          font-weight: 500;
+          letter-spacing: 0.02em;
+          cursor: pointer;
+          transition: all 0.2s ease;
+        }
+        .currency-btn:hover { color: var(--color-cream); }
+        html[data-currency="MAD"] .currency-btn[data-cur="MAD"],
+        html[data-currency="FCFA"] .currency-btn[data-cur="FCFA"],
+        html[data-currency="EUR"] .currency-btn[data-cur="EUR"] {
+          background-color: var(--color-surface-high);
+          color: var(--color-accent);
+          font-weight: 600;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+        }
         .offers-grid {
           display: flex;
           gap: 14px;

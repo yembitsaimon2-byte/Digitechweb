@@ -258,7 +258,10 @@ export default function HeroSection() {
                 color: 'var(--color-cream-dim)',
               }}
             >
-              Sites web, boutiques en ligne et logiciels sur mesure, à partir de 3&nbsp;000&nbsp;DH.
+              Sites web, boutiques en ligne et logiciels sur mesure, à partir de{' '}
+              <span className="price-val" data-currency-val="MAD">2&nbsp;500&nbsp;DH</span>
+              <span className="price-val" data-currency-val="FCFA">150&nbsp;000&nbsp;FCFA</span>
+              <span className="price-val" data-currency-val="EUR">230&nbsp;€</span>.
             </p>
 
             {/* CTAs */}

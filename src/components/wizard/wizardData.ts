@@ -4,7 +4,9 @@
  */
 
 export type CurrencyCode = 'MAD' | 'FCFA' | 'EUR';
-export type CountryCode = 'MA' | 'GA' | 'CM' | 'CI' | 'SN' | 'FR' | 'OTHER';
+export type CountryCode =
+  | 'MA' | 'SN' | 'CI' | 'CM' | 'GA' | 'CG' | 'ML' | 'BF' | 'BJ' | 'TG' | 'GN' | 'CD'
+  | 'FR' | 'BE' | 'CH' | 'CA' | 'OTHER';
 
 export type IconName =
   | 'layout-template'
@@ -65,25 +67,25 @@ export type BudgetId = 'lt' | 'b1' | 'b2' | 'gt' | 'talk';
 export const BUDGET_IDS: BudgetId[] = ['lt', 'b1', 'b2', 'gt', 'talk'];
 
 const NNBSP = '\u202F';
-/** Espace fine insécable uniquement entre les milliers (« 3 000 »). */
+/** Espace fine insécable uniquement entre les milliers (« 2 500 »). */
 const n = (s: string) => s.replace(/(\d) (?=\d{3}\b)/g, `$1${NNBSP}`);
 
 const BUDGET_LABELS: Record<CurrencyCode, Record<Exclude<BudgetId, 'talk'>, string>> = {
   MAD: {
-    lt: n('Moins de 3 000') + ' DH',
-    b1: n('3 000 à 5 000') + ' DH',
+    lt: n('Moins de 2 500') + ' DH',
+    b1: n('2 500 à 5 000') + ' DH',
     b2: n('5 000 à 10 000') + ' DH',
     gt: n('Plus de 10 000') + ' DH',
   },
   FCFA: {
-    lt: n('Moins de 180 000') + ' FCFA',
-    b1: n('180 000 à 300 000') + ' FCFA',
+    lt: n('Moins de 150 000') + ' FCFA',
+    b1: n('150 000 à 300 000') + ' FCFA',
     b2: n('300 000 à 600 000') + ' FCFA',
     gt: n('Plus de 600 000') + ' FCFA',
   },
   EUR: {
-    lt: 'Moins de 280' + NNBSP + '€',
-    b1: '280 à 460' + NNBSP + '€',
+    lt: 'Moins de 230' + NNBSP + '€',
+    b1: '230 à 460' + NNBSP + '€',
     b2: '460 à 920' + NNBSP + '€',
     gt: 'Plus de 920' + NNBSP + '€',
   },
@@ -118,11 +120,21 @@ export interface CountryConfig {
 
 export const COUNTRIES: CountryConfig[] = [
   { code: 'MA', name: 'Maroc', dial: '212', groups: [1, 2, 2, 2, 2], min: 9, max: 9, stripZero: true, placeholder: '6 12 34 56 78', currency: 'MAD' },
-  { code: 'GA', name: 'Gabon', dial: '241', groups: [2, 2, 2, 2], min: 7, max: 8, stripZero: false, placeholder: '07 12 34 56', currency: 'FCFA' },
-  { code: 'CM', name: 'Cameroun', dial: '237', groups: [1, 2, 2, 2, 2], min: 9, max: 9, stripZero: false, placeholder: '6 71 23 45 67', currency: 'FCFA' },
-  { code: 'CI', name: "Côte d'Ivoire", dial: '225', groups: [2, 2, 2, 2, 2], min: 10, max: 10, stripZero: false, placeholder: '07 12 34 56 78', currency: 'FCFA' },
   { code: 'SN', name: 'Sénégal', dial: '221', groups: [2, 3, 2, 2], min: 9, max: 9, stripZero: false, placeholder: '77 123 45 67', currency: 'FCFA' },
+  { code: 'CI', name: "Côte d'Ivoire", dial: '225', groups: [2, 2, 2, 2, 2], min: 10, max: 10, stripZero: false, placeholder: '07 12 34 56 78', currency: 'FCFA' },
+  { code: 'CM', name: 'Cameroun', dial: '237', groups: [1, 2, 2, 2, 2], min: 9, max: 9, stripZero: false, placeholder: '6 71 23 45 67', currency: 'FCFA' },
+  { code: 'GA', name: 'Gabon', dial: '241', groups: [2, 2, 2, 2], min: 7, max: 8, stripZero: false, placeholder: '07 12 34 56', currency: 'FCFA' },
+  { code: 'CG', name: 'Congo', dial: '242', groups: [2, 3, 4], min: 9, max: 9, stripZero: false, placeholder: '06 123 4567', currency: 'FCFA' },
+  { code: 'ML', name: 'Mali', dial: '223', groups: [2, 2, 2, 2], min: 8, max: 8, stripZero: false, placeholder: '76 12 34 56', currency: 'FCFA' },
+  { code: 'BF', name: 'Burkina Faso', dial: '226', groups: [2, 2, 2, 2], min: 8, max: 8, stripZero: false, placeholder: '70 12 34 56', currency: 'FCFA' },
+  { code: 'BJ', name: 'Bénin', dial: '229', groups: [2, 2, 2, 2, 2], min: 8, max: 10, stripZero: false, placeholder: '01 97 12 34 56', currency: 'FCFA' },
+  { code: 'TG', name: 'Togo', dial: '228', groups: [2, 2, 2, 2], min: 8, max: 8, stripZero: false, placeholder: '90 12 34 56', currency: 'FCFA' },
+  { code: 'GN', name: 'Guinée', dial: '224', groups: [3, 2, 2, 2], min: 9, max: 9, stripZero: false, placeholder: '621 12 34 56', currency: 'EUR' },
+  { code: 'CD', name: 'RD Congo', dial: '243', groups: [2, 3, 4], min: 9, max: 9, stripZero: true, placeholder: '81 234 5678', currency: 'EUR' },
   { code: 'FR', name: 'France', dial: '33', groups: [1, 2, 2, 2, 2], min: 9, max: 9, stripZero: true, placeholder: '6 12 34 56 78', currency: 'EUR' },
+  { code: 'BE', name: 'Belgique', dial: '32', groups: [3, 2, 2, 2], min: 8, max: 9, stripZero: true, placeholder: '470 12 34 56', currency: 'EUR' },
+  { code: 'CH', name: 'Suisse', dial: '41', groups: [2, 3, 2, 2], min: 9, max: 9, stripZero: true, placeholder: '78 123 45 67', currency: 'EUR' },
+  { code: 'CA', name: 'Canada', dial: '1', groups: [3, 3, 4], min: 10, max: 10, stripZero: false, placeholder: '514 123 4567', currency: 'EUR' },
   { code: 'OTHER', name: 'Autre', dial: '', groups: [3, 3, 3, 3, 3], min: 8, max: 15, stripZero: false, placeholder: 'Indicatif + numéro', currency: null },
 ];
 
@@ -179,33 +191,9 @@ export function emailError(email: string): string | null {
 }
 
 /* ------------------------------------------------------------
-   Détection du pays / de la devise par défaut (navigateur)
+   Pays / monnaie détectés (posés sur <html> par le script de src/lib/geo.ts :
+   choix du visiteur, puis pays Vercel, puis navigateur, sinon Maroc)
    ------------------------------------------------------------ */
-
-const TZ_COUNTRY: Record<string, CountryCode> = {
-  'Africa/Casablanca': 'MA',
-  'Africa/El_Aaiun': 'MA',
-  'Africa/Libreville': 'GA',
-  'Africa/Douala': 'CM',
-  'Africa/Abidjan': 'CI',
-  'Africa/Dakar': 'SN',
-  'Europe/Paris': 'FR',
-};
-
-const FCFA_TZ = [
-  'Africa/Bangui',
-  'Africa/Ndjamena',
-  'Africa/Brazzaville',
-  'Africa/Malabo',
-  'Africa/Porto-Novo',
-  'Africa/Ouagadougou',
-  'Africa/Bissau',
-  'Africa/Bamako',
-  'Africa/Niamey',
-  'Africa/Lome',
-];
-
-const FCFA_REGIONS = ['CM', 'CF', 'TD', 'CG', 'GQ', 'GA', 'BJ', 'BF', 'CI', 'GW', 'ML', 'NE', 'SN', 'TG'];
 
 export interface Detection {
   country: CountryCode | null;
@@ -213,30 +201,15 @@ export interface Detection {
 }
 
 export function detectLocale(): Detection {
-  if (typeof window === 'undefined') return { country: null, currency: 'MAD' };
-  let tz = '';
-  try {
-    tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-  } catch {
-    /* ignore */
-  }
-  if (TZ_COUNTRY[tz]) {
-    const c = TZ_COUNTRY[tz];
-    return { country: c, currency: getCountry(c).currency ?? 'EUR' };
-  }
-  if (FCFA_TZ.includes(tz)) return { country: null, currency: 'FCFA' };
-
-  const langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]) || [];
-  for (const l of langs) {
-    const region = (l.split('-')[1] || '').toUpperCase();
-    if (region === 'MA') return { country: 'MA', currency: 'MAD' };
-    if (FCFA_REGIONS.includes(region)) {
-      const known = COUNTRIES.find((c) => c.code === region);
-      return { country: known ? known.code : null, currency: 'FCFA' };
-    }
-  }
-  if (tz.startsWith('Europe/')) return { country: null, currency: 'EUR' };
-  return { country: null, currency: 'EUR' };
+  if (typeof document === 'undefined') return { country: null, currency: 'MAD' };
+  const html = document.documentElement;
+  const cur = html.getAttribute('data-currency');
+  const currency: CurrencyCode = cur === 'FCFA' || cur === 'EUR' ? cur : 'MAD';
+  const code = (html.getAttribute('data-country') || '').toUpperCase();
+  if (!code) return { country: null, currency };
+  // Pays hors de la liste des indicatifs : « Autre »
+  const known = COUNTRIES.find((c) => c.code === code && c.code !== 'OTHER');
+  return { country: known ? known.code : 'OTHER', currency };
 }
 
 export function currencyFor(country: CountryCode, detected: CurrencyCode): CurrencyCode {
