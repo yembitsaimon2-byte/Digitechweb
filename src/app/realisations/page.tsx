@@ -59,7 +59,7 @@ export default function RealisationsPage() {
                 {/* Visuel (en premier sur mobile) */}
                 <div
                   data-cursor="project"
-                  className={`col-span-12 md:col-span-6 order-first project-image-container ${
+                  className={`col-span-full md:col-span-6 order-first project-image-container ${
                     project.videoOrientation === 'vertical' ? 'project-card-visual--vertical ' : ''
                   }${
                     i % 2 === 0 ? 'md:col-start-7 md:order-last' : 'md:col-start-1'
@@ -80,7 +80,7 @@ export default function RealisationsPage() {
 
                 {/* Infos */}
                 <div
-                  className={`col-span-12 md:col-span-5 ${
+                  className={`col-span-full md:col-span-5 ${
                     i % 2 === 0 ? 'md:col-start-1' : 'md:col-start-7 md:col-span-6'
                   }`}
                 >
