@@ -5,7 +5,7 @@ import Image from 'next/image';
 
 interface LogoProps {
   className?: string;
-  /** Hauteur fixe de l'icône (px ou valeur CSS). Sans elle : 38 px mobile / 42 px desktop. */
+  /** Hauteur fixe de l'icône (px ou valeur CSS). Sans elle : 34 px mobile / 38 px desktop. */
   height?: number | string;
   /** Conservé pour compatibilité, sans effet. */
   variant?: 'light' | 'accent' | 'monochrome';
@@ -20,8 +20,8 @@ interface LogoProps {
 
 const ICON_W = 209;
 const ICON_H = 256;
-/** « DIGITECH » ≈ 0,4 × hauteur de l'icône (15 px pour 38 px, 17 px pour 42 px). */
-const WORD_RATIO = 0.4;
+/** « DIGITECH » ≈ 0,37 × hauteur de l'icône (13 px pour 34 px, 14 px pour 38 px). */
+const WORD_RATIO = 0.37;
 
 /**
  * Logo Digitech Web : globe crème transparent + nom en vrai texte
@@ -52,6 +52,7 @@ export default function Logo({
       ? ({
           '--logo-icon': typeof height === 'number' ? `${height}px` : height,
           '--logo-word': typeof height === 'number' ? `${Math.round(height * WORD_RATIO)}px` : `calc(${height} * ${WORD_RATIO})`,
+          '--logo-sub': typeof height === 'number' ? `${Math.round(height * WORD_RATIO * 0.54 * 2) / 2}px` : `calc(${height} * ${WORD_RATIO} * 0.54)`,
         } as React.CSSProperties)
       : undefined;
 
@@ -84,19 +85,20 @@ export default function Logo({
       )}
       <style>{`
         .dw-logo {
-          --logo-icon: 38px;
-          --logo-word: 15px;
+          --logo-icon: 34px;
+          --logo-word: 13px;
+          --logo-sub: 7px;
           display: inline-flex;
           align-items: center;
-          gap: 10px;
+          gap: 9px;
           min-height: 44px;
           line-height: 1;
           -webkit-tap-highlight-color: transparent;
         }
         @media (min-width: 768px) {
-          .dw-logo { --logo-icon: 42px; --logo-word: 17px; }
+          .dw-logo { --logo-icon: 38px; --logo-word: 14px; --logo-sub: 7.5px; }
         }
-        .dw-logo--desktop { --logo-icon: 42px; --logo-word: 17px; }
+        .dw-logo--desktop { --logo-icon: 38px; --logo-word: 14px; --logo-sub: 7.5px; }
         .dw-logo-icon {
           display: block;
           flex-shrink: 0;
@@ -115,14 +117,14 @@ export default function Logo({
           font-family: var(--font-logo), var(--font-syne), sans-serif;
           font-weight: 700;
           font-size: var(--logo-word);
-          letter-spacing: 0.06em;
+          letter-spacing: 0.08em;
           line-height: 1;
           color: var(--color-cream, #F5F0EB);
         }
         .dw-logo-sub {
           font-family: var(--font-inter), 'Inter', sans-serif;
           font-weight: 600;
-          font-size: calc(var(--logo-word) * 0.5);
+          font-size: var(--logo-sub);
           letter-spacing: 0.5em;
           line-height: 1;
           margin-top: 3px;
