@@ -296,7 +296,7 @@ export default function Navbar() {
           color: var(--color-cream) !important;
         }
 
-        /* Desktop : l'icône du logo (44 px) dépasse le bouton (38 px) ; marges réduites d'autant
+        /* Desktop : la zone cliquable du logo (44 px) dépasse le bouton (38 px) ; marges réduites d'autant
            pour garder la hauteur de la navbar inchangée */
         @media (min-width: 769px) {
           header { --logo-trim: 3px; }

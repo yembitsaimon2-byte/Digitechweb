@@ -5,7 +5,7 @@ import Image from 'next/image';
 
 interface LogoProps {
   className?: string;
-  /** Hauteur fixe de l'icône (px ou valeur CSS). Sans elle : 40 px mobile / 44 px desktop. */
+  /** Hauteur fixe de l'icône (px ou valeur CSS). Sans elle : 38 px mobile / 42 px desktop. */
   height?: number | string;
   /** Conservé pour compatibilité, sans effet. */
   variant?: 'light' | 'accent' | 'monochrome';
@@ -20,8 +20,8 @@ interface LogoProps {
 
 const ICON_W = 209;
 const ICON_H = 256;
-/** « DIGITECH » ≈ 0,477 × hauteur de l'icône (19 px pour 40 px, 21 px pour 44 px). */
-const WORD_RATIO = 0.477;
+/** « DIGITECH » ≈ 0,4 × hauteur de l'icône (15 px pour 38 px, 17 px pour 42 px). */
+const WORD_RATIO = 0.4;
 
 /**
  * Logo Digitech Web : globe crème transparent + nom en vrai texte
@@ -84,19 +84,19 @@ export default function Logo({
       )}
       <style>{`
         .dw-logo {
-          --logo-icon: 40px;
-          --logo-word: 19px;
+          --logo-icon: 38px;
+          --logo-word: 15px;
           display: inline-flex;
           align-items: center;
-          gap: 11px;
+          gap: 10px;
           min-height: 44px;
           line-height: 1;
           -webkit-tap-highlight-color: transparent;
         }
         @media (min-width: 768px) {
-          .dw-logo { --logo-icon: 44px; --logo-word: 21px; }
+          .dw-logo { --logo-icon: 42px; --logo-word: 17px; }
         }
-        .dw-logo--desktop { --logo-icon: 44px; --logo-word: 21px; }
+        .dw-logo--desktop { --logo-icon: 42px; --logo-word: 17px; }
         .dw-logo-icon {
           display: block;
           flex-shrink: 0;
@@ -115,7 +115,7 @@ export default function Logo({
           font-family: var(--font-logo), var(--font-syne), sans-serif;
           font-weight: 700;
           font-size: var(--logo-word);
-          letter-spacing: 0.05em;
+          letter-spacing: 0.06em;
           line-height: 1;
           color: var(--color-cream, #F5F0EB);
         }
