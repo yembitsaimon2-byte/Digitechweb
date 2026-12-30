@@ -1,6 +1,6 @@
 import { geoInitScript } from '@/lib/geo';
 import type { Metadata, Viewport } from 'next';
-import { Syne, Inter } from 'next/font/google';
+import { Syne, Inter, Sora } from 'next/font/google';
 import './globals.css';
 
 import Navbar from '@/components/layout/Navbar';
@@ -28,6 +28,14 @@ const inter = Inter({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
   variable: '--font-inter',
+  display: 'swap',
+});
+
+// Police du logo uniquement (« DIGITECH ») ; les titres du site restent en Syne
+const sora = Sora({
+  subsets: ['latin'],
+  weight: ['700'],
+  variable: '--font-logo',
   display: 'swap',
 });
 
@@ -116,7 +124,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="fr"
       data-currency="MAD"
-      className={`${syne.variable} ${inter.variable}`}
+      className={`${syne.variable} ${inter.variable} ${sora.variable}`}
       suppressHydrationWarning
     >
       <head>

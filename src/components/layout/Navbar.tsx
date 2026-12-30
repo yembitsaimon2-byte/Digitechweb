@@ -75,7 +75,9 @@ export default function Navbar() {
           left: 0,
           right: 0,
           zIndex: 'var(--z-nav)',
-          padding: scrolled ? '0.75rem var(--grid-gutter)' : '1.5rem var(--grid-gutter)',
+          padding: scrolled
+            ? 'calc(0.75rem - var(--logo-trim, 0px)) var(--grid-gutter)'
+            : 'calc(1.5rem - var(--logo-trim, 0px)) var(--grid-gutter)',
           backgroundColor: scrolled ? 'rgba(10,10,10,0.85)' : 'transparent',
           backdropFilter: scrolled ? 'blur(16px)' : 'none',
           borderBottom: scrolled ? '1px solid var(--color-border)' : '1px solid transparent',
@@ -100,9 +102,9 @@ export default function Navbar() {
               textDecoration: 'none',
               flexShrink: 0,
             }}
-            aria-label="Digitech Web — Accueil"
+            aria-label="Digitech Web — accueil"
           >
-            <Logo height={32} />
+            <Logo priority />
           </Link>
 
           {/* Navigation desktop */}
@@ -292,6 +294,12 @@ export default function Navbar() {
 
         .nav-link:hover {
           color: var(--color-cream) !important;
+        }
+
+        /* Desktop : l'icône du logo (44 px) dépasse le bouton (38 px) ; marges réduites d'autant
+           pour garder la hauteur de la navbar inchangée */
+        @media (min-width: 769px) {
+          header { --logo-trim: 3px; }
         }
       `}</style>
     </>

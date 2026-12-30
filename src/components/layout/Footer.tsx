@@ -50,9 +50,9 @@ export default function Footer() {
                 textDecoration: 'none',
                 marginBottom: '1rem',
               }}
-              aria-label="Digitech Web — Accueil"
+              aria-label="Digitech Web — accueil"
             >
-              <Logo height={32} />
+              <Logo size="desktop" />
             </Link>
             <p
               style={{
