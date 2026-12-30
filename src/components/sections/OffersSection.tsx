@@ -520,7 +520,10 @@ export default function OffersSection() {
           font-size: 0.8rem;
           color: var(--color-cream-muted);
           text-decoration: none;
-          padding: 0.6rem 0.75rem 0;
+          min-height: 44px;
+          display: inline-flex;
+          align-items: center;
+          padding: 0 0.75rem;
           transition: color 0.2s ease;
         }
         .offer-example:hover { color: var(--color-cream); }
@@ -528,12 +531,12 @@ export default function OffersSection() {
         .offers-dots {
           display: flex;
           justify-content: center;
-          gap: 4px;
-          margin-top: 0.5rem;
+          gap: 0;
+          margin-top: 0.25rem;
         }
         .offers-dot {
-          width: 28px;
-          height: 28px;
+          width: 44px;
+          height: 44px;
           border: none;
           background: none;
           padding: 0;
@@ -577,10 +580,10 @@ export default function OffersSection() {
           .offer-tagline { -webkit-line-clamp: 3; min-height: 4.35em; font-size: 0.9rem; }
           .offer-cta { height: auto; padding: 0.45rem 0.9rem; font-size: 0.75rem; letter-spacing: 0.03em; line-height: 1.2; white-space: normal; text-align: center; }
         }
-        @media (hover: hover) {
+        @media (hover: hover) and (pointer: fine) {
           .offer-card:hover {
-            transform: translateY(-3px);
-            border-color: var(--color-border-strong);
+            transform: translateY(-4px);
+            border-color: rgba(200, 240, 74, 0.35);
           }
         }
       `}</style>

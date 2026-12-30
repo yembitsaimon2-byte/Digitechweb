@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { gsap } from '@/lib/gsap';
@@ -279,7 +280,10 @@ function ProjectCard({ project, index }: ProjectCardProps) {
   );
 }
 
-export function ProjectVisual({ number, project }: { number?: string; project?: any }) {
+/** Tailles d'affichage par défaut (cartes : rail mobile 82 %, 2 colonnes tablette, 3 colonnes desktop). */
+const DEFAULT_SIZES = '(max-width: 639px) 82vw, (max-width: 1023px) 46vw, 33vw';
+
+export function ProjectVisual({ number, project, sizes = DEFAULT_SIZES }: { number?: string; project?: any; sizes?: string }) {
   const num = number || project?.number || '01';
   const video = project?.video;
   const images: string[] = project?.images || [];
@@ -289,6 +293,12 @@ export function ProjectVisual({ number, project }: { number?: string; project?: 
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+  // Économie de données activée : poster seul, pas de vidéo
+  const [saveData, setSaveData] = useState(false);
+  useEffect(() => {
+    const c = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (c?.saveData) setSaveData(true);
+  }, []);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -302,7 +312,7 @@ export function ProjectVisual({ number, project }: { number?: string; project?: 
 
   useEffect(() => {
     const videoEl = videoRef.current;
-    if (!videoEl || prefersReducedMotion) return;
+    if (!videoEl || prefersReducedMotion || saveData) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -319,7 +329,7 @@ export function ProjectVisual({ number, project }: { number?: string; project?: 
 
     observer.observe(videoEl);
     return () => observer.disconnect();
-  }, [video, prefersReducedMotion]);
+  }, [video, prefersReducedMotion, saveData]);
 
   useEffect(() => {
     if (video || images.length <= 1) return;
@@ -363,7 +373,7 @@ export function ProjectVisual({ number, project }: { number?: string; project?: 
             />
           </picture>
         )}
-        {!prefersReducedMotion && (
+        {!prefersReducedMotion && !saveData && (
           <video
             ref={videoRef}
             src={video}
@@ -455,20 +465,16 @@ export function ProjectVisual({ number, project }: { number?: string; project?: 
         }}
       >
         {images.map((src, index) => (
-          <img
+          <Image
             key={src}
             src={src}
             alt={`${project?.title || 'Projet'} — Visuel ${index + 1}`}
+            fill
+            sizes={sizes}
             onError={(e) => {
               (e.currentTarget as HTMLElement).style.display = 'none';
             }}
-            loading={index === 0 ? 'eager' : 'lazy'}
-            decoding="async"
             style={{
-              position: 'absolute',
-              inset: 0,
-              width: '100%',
-              height: '100%',
               objectFit: 'contain',
               opacity: index === currentImageIndex ? 1 : 0,
               transition: 'opacity 0.8s ease-in-out',

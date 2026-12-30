@@ -27,6 +27,8 @@ export default function HeroReel() {
   // un temps calme du navigateur, et seulement quand le cadre approche de l'écran.
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Économie de données activée : poster seul
+    if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
     const stage = stageRef.current;
     if (!stage) return;
     let pageReady = false;
@@ -125,8 +127,8 @@ export default function HeroReel() {
   }, []);
 
   return (
-    <figure className="hero-reel" style={{ margin: 0 }}>
-      <div ref={stageRef} className="hero-reel-stage">
+    <figure className="hero-reel" style={{ margin: 0 }} data-reveal-media>
+      <div ref={stageRef} className="hero-reel-stage" data-reveal-scale>
         <div ref={frameRef} className="hero-reel-frame">
           <picture>
             <source srcSet={REEL.posterAvif} type="image/avif" />

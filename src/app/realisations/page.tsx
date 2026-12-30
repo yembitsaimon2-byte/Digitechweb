@@ -74,7 +74,7 @@ export default function RealisationsPage() {
                   }}
                 >
                   <div className="project-image-inner" style={{ width: '100%', height: '100%', position: 'absolute', inset: 0 }}>
-                    <ProjectVisual project={project} />
+                    <ProjectVisual project={project} sizes="(max-width: 767px) 92vw, 50vw" />
                   </div>
                 </div>
 

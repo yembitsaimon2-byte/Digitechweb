@@ -21,13 +21,19 @@ if (typeof window !== 'undefined') {
   ScrollTrigger.defaults({
     toggleActions: 'play none none none',
   });
+  // Mobile : pas de recalcul quand la barre d'adresse apparaît / disparaît (aucun saut)
+  ScrollTrigger.config({ ignoreMobileResize: true });
 
-  // Rafraîchissement après chargement des polices / ressources
+  // Rafraîchissement après chargement des polices, des images / vidéos, de l'écran de chargement
+  // et au changement d'orientation
+  const refresh = () => ScrollTrigger.refresh();
   if (typeof document !== 'undefined' && document.fonts) {
-    document.fonts.ready.then(() => {
-      ScrollTrigger.refresh();
-    });
+    document.fonts.ready.then(refresh);
   }
+  if (document.readyState === 'complete') setTimeout(refresh, 0);
+  else window.addEventListener('load', refresh, { once: true });
+  window.addEventListener('dw-loader-fini', refresh);
+  window.addEventListener('orientationchange', () => setTimeout(refresh, 300));
 }
 
 export function initGSAP() {

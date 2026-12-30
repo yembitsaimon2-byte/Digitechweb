@@ -371,7 +371,7 @@ export default function HeroSection() {
           display: inline-flex;
           align-items: center;
           gap: 0.5rem;
-          min-height: 40px;
+          min-height: 44px;
           padding: 0.45rem 0.9rem;
           border-radius: var(--radius-full);
           border: 1px solid var(--color-border-strong);
@@ -393,6 +393,13 @@ export default function HeroSection() {
             border-color: rgba(200, 240, 74, 0.5);
             background-color: rgba(200, 240, 74, 0.06);
             transform: translateY(-2px);
+          }
+        }
+        @media (pointer: coarse) {
+          .hero-service-link:active {
+            border-color: var(--color-accent);
+            transform: scale(0.97);
+            transition-duration: 0.08s;
           }
         }
         /* Tablette : passe en colonne unique dès ≤ 1024px */

@@ -470,7 +470,7 @@ export default function CaseStudyView({ project }: CaseStudyViewProps) {
                   }}
                 >
                   {media.type === 'video' ? (
-                    <ProjectVisual project={project} />
+                    <ProjectVisual project={project} sizes="(max-width: 767px) 92vw, 60vw" />
                   ) : (
                     <img
                       src={media.src}

@@ -501,6 +501,99 @@ input, textarea, select {
 }
 
 /* ------------------------------------------------------------
+   PREMIUM MOTION — micro-interactions (mobile d'abord)
+   Uniquement transform / opacity ; effets souris réservés à (hover: hover) and (pointer: fine).
+   ------------------------------------------------------------ */
+
+/* Pas de délai de tap */
+a, button, [role='button'], summary, label { touch-action: manipulation; }
+
+/* Titres révélés ligne par ligne (copie superposée, voir usePremiumMotion) */
+.tl-clone { position: absolute; inset: 0; visibility: visible; pointer-events: none; }
+.tl-mask { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.tl-line { display: block; }
+.tl-word { display: inline-block; }
+
+/* Halo au toucher */
+.btn-whatsapp-outline { overflow: hidden; isolation: isolate; }
+.btn-ghost { isolation: isolate; }
+.tap-ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(200, 240, 74, 0.35) 0%, rgba(200, 240, 74, 0) 65%);
+  transform: scale(0);
+  opacity: 1;
+  animation: tapRipple 300ms ease-out forwards;
+  z-index: 0;
+}
+.btn-primary .tap-ripple { background: radial-gradient(circle, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 65%); }
+@keyframes tapRipple { to { transform: scale(1); opacity: 0; } }
+
+/* Boutons pleins : éclat lumineux + flèche qui glisse (survol desktop) */
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+.btn-primary svg { transition: transform 0.35s var(--ease-out-expo); }
+
+/* Boutons contour : fond crème 6 % qui monte du bas */
+.btn-ghost::before,
+.btn-whatsapp-outline::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(245, 240, 235, 0.06);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.45s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover::after { transform: translateX(120%); transition: transform 0.75s var(--ease-out-expo); }
+  .btn-primary:hover svg { transform: translateX(4px); }
+  .btn-ghost:hover::before,
+  .btn-whatsapp-outline:hover::before { transform: scaleY(1); }
+  html .btn-whatsapp-outline:hover { background-color: transparent; }
+
+  /* Liens de la navbar : soulignement qui se dessine de gauche à droite */
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 1px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.45s var(--ease-out-expo);
+  }
+  .nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
+  .nav-link[aria-current='page']::after { display: none; }
+}
+
+/* Toucher : pression immédiate (< 100 ms) */
+@media (pointer: coarse) {
+  .btn-primary:active,
+  .btn-ghost:active,
+  .btn-whatsapp-outline:active,
+  .offer-cta:active { transform: scale(0.97); transition-duration: 0.08s; }
+  .btn-ghost:active::before,
+  .btn-whatsapp-outline:active::before { transform: scaleY(1); transition-duration: 0.12s; }
+  .work-card:active,
+  .offer-card:active { transform: scale(0.98) !important; transition: transform 0.08s ease-out, border-color 0.2s ease !important; }
+  .work-card.is-centered,
+  .offer-card.is-centered { border-color: rgba(200, 240, 74, 0.35) !important; }
+}
+
+/* ------------------------------------------------------------
    REDUCED MOTION
    ------------------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {

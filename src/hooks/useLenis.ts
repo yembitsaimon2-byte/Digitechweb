@@ -27,6 +27,8 @@ export function useLenis() {
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       smoothWheel: !prefersReduced,
+      // Au toucher : défilement natif du téléphone (réactif, sans latence)
+      syncTouch: false,
       touchMultiplier: 2,
     });
 

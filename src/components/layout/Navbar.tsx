@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { gsap } from '@/lib/gsap';
 import { NAV_LINKS } from '@/lib/data';
 import Logo from '@/components/ui/Logo';
+import { getLenis } from '@/hooks/useLenis';
 
 /**
  * Navbar principale Digitech Web.
@@ -34,9 +35,19 @@ export default function Navbar() {
     setMenuOpen(false);
   }, [pathname]);
 
-  // Lock body scroll when menu open
+  // Fermeture demandée par le rideau de transition (lien du menu)
+  useEffect(() => {
+    const close = () => setMenuOpen(false);
+    window.addEventListener('dw-close-menu', close);
+    return () => window.removeEventListener('dw-close-menu', close);
+  }, []);
+
+  // Défilement de la page bloqué pendant que le menu est ouvert (natif + Lenis)
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : '';
+    const lenis = getLenis();
+    if (menuOpen) lenis?.stop();
+    else lenis?.start();
     return () => { document.body.style.overflow = ''; };
   }, [menuOpen]);
 
@@ -160,8 +171,8 @@ export default function Navbar() {
               aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
               aria-expanded={menuOpen}
               style={{
-                width: 40,
-                height: 40,
+                width: 44,
+                height: 44,
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
@@ -211,8 +222,11 @@ export default function Navbar() {
           justifyContent: 'center',
           padding: '0 var(--grid-gutter)',
           opacity: menuOpen ? 1 : 0,
+          visibility: menuOpen ? 'visible' : 'hidden',
           pointerEvents: menuOpen ? 'auto' : 'none',
-          transition: 'opacity 0.4s ease',
+          transition: menuOpen
+            ? 'opacity 0.35s ease, visibility 0s'
+            : 'opacity 0.35s ease 0.1s, visibility 0s linear 0.45s',
         }}
       >
         <nav aria-label="Navigation mobile">
@@ -224,7 +238,9 @@ export default function Navbar() {
                   borderBottom: '1px solid var(--color-border)',
                   transform: menuOpen ? 'translateY(0)' : 'translateY(20px)',
                   opacity: menuOpen ? 1 : 0,
-                  transition: `transform 0.4s ease ${i * 0.07}s, opacity 0.4s ease ${i * 0.07}s`,
+                  transition: menuOpen
+                    ? `transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) ${0.08 + i * 0.05}s, opacity 0.4s ease ${0.08 + i * 0.05}s`
+                    : 'transform 0.25s ease, opacity 0.2s ease',
                 }}
               >
                 <Link
@@ -249,7 +265,9 @@ export default function Navbar() {
                 paddingTop: '2rem',
                 transform: menuOpen ? 'translateY(0)' : 'translateY(20px)',
                 opacity: menuOpen ? 1 : 0,
-                transition: `transform 0.4s ease ${NAV_LINKS.length * 0.07}s, opacity 0.4s ease ${NAV_LINKS.length * 0.07}s`,
+                transition: menuOpen
+                  ? `transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) ${0.08 + NAV_LINKS.length * 0.05}s, opacity 0.4s ease ${0.08 + NAV_LINKS.length * 0.05}s`
+                  : 'transform 0.25s ease, opacity 0.2s ease',
               }}
             >
               <Link href="/contact" className="btn-primary" id="mobile-nav-cta">

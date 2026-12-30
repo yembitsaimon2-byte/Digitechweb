@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { gsap } from '@/lib/gsap';
@@ -112,17 +113,12 @@ export default function AboutSection() {
               }}
               className="about-portrait-frame"
             >
-              <img
+              <Image
                 src="/images/founder.jpg"
                 alt="Yembit Saïmon — Fondateur de Digitech Web"
-                style={{
-                  position: 'absolute',
-                  inset: 0,
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  objectPosition: 'center top',
-                }}
+                fill
+                sizes="(max-width: 767px) 92vw, 40vw"
+                style={{ objectFit: 'cover', objectPosition: 'center top' }}
               />
               {/* Barre accent en bas */}
               <div

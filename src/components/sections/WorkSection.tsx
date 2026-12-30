@@ -212,6 +212,11 @@ export default function WorkSection() {
           overflow: hidden;
           transition: border-color 0.3s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
+        /* Couches média : zoom d'entrée, puis parallaxe (desktop) dans un cadre overflow hidden */
+        .work-media-layer, .work-media-parallax { position: absolute; inset: 0; display: block; }
+        @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+          .work-media-parallax { inset: -5% 0; }
+        }
         .work-card-visual {
           position: relative;
           aspect-ratio: 4 / 3;
@@ -287,8 +292,12 @@ export default function WorkSection() {
         }
         .work-card:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 
+        @media (hover: hover) and (pointer: fine) {
+          /* Inclinaison 3D (--rx / --ry posées par desktopEffects) + élévation */
+          .work-card { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px)); }
+          .work-card:hover { border-color: rgba(200, 240, 74, 0.35); --lift: -4px; }
+        }
         @media (hover: hover) {
-          .work-card:hover { border-color: rgba(200, 240, 74, 0.45); transform: translateY(-4px); }
           .work-video-card:hover .work-video-play { background: var(--color-accent); color: #000; transform: translate(-50%, -50%) scale(1.1); }
         }
 
@@ -321,8 +330,12 @@ function SitesGrid() {
       {projects.map((project) => {
         const body = (
           <>
-            <div className="work-card-visual">
-              <ProjectVisual project={project} />
+            <div className="work-card-visual" data-reveal-media>
+              <div className="work-media-layer" data-reveal-scale>
+                <div className="work-media-parallax" data-parallax-media>
+                  <ProjectVisual project={project} />
+                </div>
+              </div>
             </div>
             <div className="work-card-body">
               <span className="work-card-cat">{project.category}</span>
@@ -412,7 +425,9 @@ function VideosGrid({ onOpen }: { onOpen: (i: number) => void }) {
           onFocus={() => start(i)}
           onBlur={() => stop(i)}
         >
-          <span className="work-video">
+          <span className="work-video" data-reveal-media>
+          <span className="work-media-layer" data-reveal-scale>
+          <span className="work-media-parallax" data-parallax-media>
           <picture>
             <source srcSet={video.posterAvif} type="image/avif" />
             <source srcSet={video.posterWebp} type="image/webp" />
@@ -431,6 +446,8 @@ function VideosGrid({ onOpen }: { onOpen: (i: number) => void }) {
             {video.teaserWebm && <source src={video.teaserWebm} type="video/webm" />}
             <source src={video.teaserMp4} type="video/mp4" />
           </video>
+          </span>
+          </span>
           <span className="work-video-shade" />
           <span className="work-video-play" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style={{ transform: 'translateX(1.5px)' }}>

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { gsap } from '@/lib/gsap';
+import { gsap, ScrollTrigger } from '@/lib/gsap';
 import { METHOD_STEPS } from '@/lib/data';
 import { GUARANTEES_CONFIG } from '@/config/offres';
 
@@ -40,12 +40,58 @@ export default function HowWeWorkSection() {
           }
         );
       }
-      const axis = window.matchMedia('(min-width: 900px)').matches ? 'scaleX' : 'scaleY';
-      gsap.fromTo(
-        lineRef.current,
-        { [axis]: 0 },
-        { [axis]: 1, duration: 1.4, ease: 'power3.inOut', scrollTrigger: { trigger: stepsRef.current, start: 'top 80%' } }
-      );
+      // Ligne accent qui se remplit au fil du défilement ; chaque étape s'allume quand la ligne l'atteint
+      const horizontal = window.matchMedia('(min-width: 900px)').matches;
+      const axis = horizontal ? 'scaleX' : 'scaleY';
+      const steps = Array.from(stepsRef.current?.children ?? []) as HTMLElement[];
+      const track = lineRef.current?.parentElement;
+      let marks: number[] = [];
+      const measure = () => {
+        if (!track) return;
+        const len = horizontal ? track.offsetWidth : track.offsetHeight;
+        marks = steps.map((s) => {
+          const dot = s.querySelector<HTMLElement>('.hw-dot');
+          const at = horizontal ? s.offsetLeft : s.offsetTop + (dot?.offsetTop ?? 0);
+          return len ? Math.max(0, Math.min(1, (at - (horizontal ? 0 : track.offsetTop)) / len)) : 0;
+        });
+      };
+      sectionRef.current?.classList.add('hw-armed');
+      if (horizontal) {
+        // Desktop : remplissage lié au défilement (scrub)
+        gsap.fromTo(
+          lineRef.current,
+          { [axis]: 0 },
+          {
+            [axis]: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: stepsRef.current,
+              start: 'top 78%',
+              end: 'top 38%',
+              scrub: 0.4,
+              onRefresh: measure,
+              onUpdate: (self) => steps.forEach((s, i) => s.classList.toggle('is-lit', self.progress + 0.02 >= (marks[i] ?? 0))),
+            },
+          }
+        );
+      } else {
+        // Mobile (ligne à gauche) : la ligne avance par paliers, un déclencheur unique par étape.
+        // Plus léger qu'un scrub, qui recalculait la ligne à chaque image du défilement.
+        measure();
+        gsap.set(lineRef.current, { scaleY: 0 });
+        steps.forEach((s, i) => {
+          ScrollTrigger.create({
+            trigger: s,
+            start: 'top 70%',
+            once: true,
+            onEnter: () => {
+              s.classList.add('is-lit');
+              const to = i === steps.length - 1 ? 1 : (marks[i] ?? 0);
+              gsap.to(lineRef.current, { scaleY: to, duration: 0.6, ease: 'power2.out', overwrite: true });
+            },
+          });
+        });
+      }
       if (badgesRef.current) {
         gsap.fromTo(
           badgesRef.current.children,
@@ -61,7 +107,10 @@ export default function HowWeWorkSection() {
         );
       }
     }, sectionRef);
-    return () => ctx.revert();
+    return () => {
+      sectionRef.current?.classList.remove('hw-armed');
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -124,6 +173,12 @@ export default function HowWeWorkSection() {
           position: relative;
         }
         .hw-step { position: relative; padding-left: 2rem; }
+        /* Étapes éteintes tant que la ligne ne les a pas atteintes (seulement si le JS tourne) */
+        .hw-armed .hw-dot { transition: background-color 0.35s ease, transform 0.35s ease; }
+        .hw-armed .hw-title, .hw-armed .hw-num { transition: opacity 0.35s ease; }
+        .hw-armed .hw-step:not(.is-lit) .hw-title,
+        .hw-armed .hw-step:not(.is-lit) .hw-num { opacity: 0.45; }
+        .hw-armed .hw-step.is-lit .hw-dot { background-color: var(--color-accent); transform: scale(1.15); }
         .hw-dot {
           position: absolute;
           left: 0;

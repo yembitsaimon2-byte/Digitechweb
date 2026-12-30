@@ -102,8 +102,28 @@ export default function CustomCursor() {
           zIndex: 'calc(var(--z-cursor) - 1)',
           opacity: isVisible ? 0.7 : 0,
           transition: 'opacity 0.3s, transform 0.35s cubic-bezier(0.34,1.56,0.64,1), border-color 0.3s, background-color 0.3s',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
         }}
-      />
+      >
+        {/* « Voir » au centre de l'anneau sur les cartes de réalisations (l'anneau est agrandi ×2,5) */}
+        <span
+          style={{
+            fontFamily: 'var(--font-body)',
+            fontSize: '5.4px',
+            fontWeight: 600,
+            letterSpacing: '0.08em',
+            textTransform: 'uppercase',
+            color: 'var(--color-accent)',
+            opacity: state === 'project' ? 1 : 0,
+            transition: 'opacity 0.2s',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          Voir
+        </span>
+      </div>
     </>
   );
 }

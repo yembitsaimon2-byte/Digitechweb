@@ -6,6 +6,8 @@ import './globals.css';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import Providers from '@/components/layout/Providers';
+import PageCurtain from '@/components/layout/PageCurtain';
+import InteractionLayer from '@/components/layout/InteractionLayer';
 import CustomCursor from '@/components/ui/CustomCursor';
 import FloatingWhatsApp from '@/components/ui/FloatingWhatsApp';
 import WizardOverlayHost from '@/components/wizard/WizardOverlayHost';
@@ -156,6 +158,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script src="/digitech-loader.js" />
         <Providers>
           <CustomCursor />
+          <InteractionLayer />
+          <PageCurtain />
           <Navbar />
           <main id="main-content" tabIndex={-1}>
             {children}
