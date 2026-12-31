@@ -1,168 +1,164 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import type { HeadingItem } from '@/lib/blog';
+import { getLenis } from '@/hooks/useLenis';
 
 interface TableOfContentsProps {
   headings: HeadingItem[];
+  /** 'sidebar' : liste toujours ouverte (colonne collante desktop). 'collapsible' : bloc repliable (mobile/tablette). */
+  variant?: 'sidebar' | 'collapsible';
 }
 
-export default function TableOfContents({ headings }: TableOfContentsProps) {
-  const [isOpen, setIsOpen] = useState(false);
-  const [activeId, setActiveId] = useState<string>('');
+const NAV_OFFSET = 100;
 
+/** Section en cours : le dernier titre passé au-dessus du tiers haut de l'écran. */
+function useActiveHeading(ids: string[]) {
+  const [activeId, setActiveId] = useState('');
   useEffect(() => {
-    if (!headings.length) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
-            break;
-          }
-        }
-      },
-      {
-        rootMargin: '-80px 0% -65% 0%',
-        threshold: 0,
+    if (!ids.length) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const limit = window.innerHeight * 0.3;
+      let current = '';
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top - limit <= 0) current = id;
       }
-    );
+      setActiveId(current);
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [ids]);
+  return activeId;
+}
 
-    headings.forEach((h) => {
-      const el = document.getElementById(h.id);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, [headings]);
+export default function TableOfContents({ headings, variant = 'sidebar' }: TableOfContentsProps) {
+  const [open, setOpen] = useState(false);
+  const activeId = useActiveHeading(headings.map((h) => h.id));
 
   if (!headings.length) return null;
 
-  const scrollToHeading = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    e.preventDefault();
+  const go = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     const target = document.getElementById(id);
-    if (target) {
-      const navOffset = 90;
-      const elementPosition = target.getBoundingClientRect().top + window.pageYOffset;
-      const offsetPosition = elementPosition - navOffset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth',
-      });
-      setActiveId(id);
-      setIsOpen(false);
-    }
+    if (!target) return;
+    e.preventDefault();
+    const lenis = getLenis();
+    if (lenis) lenis.scrollTo(target, { offset: -NAV_OFFSET });
+    else window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - NAV_OFFSET, behavior: 'smooth' });
+    history.replaceState(null, '', `#${id}`);
+    setOpen(false);
   };
 
-  return (
-    <nav
-      aria-label="Table des matières"
-      style={{
-        backgroundColor: 'var(--color-surface, #141414)',
-        border: '1px solid var(--color-border, #262626)',
-        borderRadius: '8px',
-        padding: '1.25rem 1.5rem',
-      }}
-    >
-      {/* Mobile toggle header */}
-      <div
-        className="flex items-center justify-between cursor-pointer md:cursor-default"
-        onClick={() => setIsOpen(!isOpen)}
-        role="button"
-        tabIndex={0}
-        aria-expanded={isOpen}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            setIsOpen(!isOpen);
-          }
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          <span
-            style={{
-              width: '6px',
-              height: '6px',
-              borderRadius: '50%',
-              backgroundColor: 'var(--color-accent, #39e58c)',
-            }}
-          />
-          <h2
-            style={{
-              fontFamily: 'var(--font-heading)',
-              fontSize: '0.95rem',
-              fontWeight: 600,
-              textTransform: 'uppercase',
-              letterSpacing: '0.08em',
-              color: 'var(--color-cream, #f5f5f0)',
-              margin: 0,
-            }}
+  const list = (
+    <ol className="toc-list">
+      {headings.map((h) => (
+        <li key={h.id} className={h.level === 3 ? 'toc-sub' : undefined}>
+          <a
+            href={`#${h.id}`}
+            onClick={(e) => go(e, h.id)}
+            className={activeId === h.id ? 'is-active' : undefined}
+            aria-current={activeId === h.id ? 'location' : undefined}
           >
-            Sommaire
-          </h2>
-        </div>
+            {h.text}
+          </a>
+        </li>
+      ))}
+    </ol>
+  );
 
-        {/* Toggle chevron (visible on mobile) */}
-        <span
-          className="md:hidden text-xs text-neutral-400"
-          style={{
-            transform: isOpen ? 'rotate(180deg)' : 'none',
-            transition: 'transform 0.25s ease',
-          }}
-        >
-          ▼
-        </span>
-      </div>
+  return (
+    <nav aria-label="Sommaire" className={`toc toc--${variant}`}>
+      {variant === 'collapsible' ? (
+        <>
+          <button type="button" className="toc-toggle" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+            <span className="toc-title">Sommaire</span>
+            <span className="toc-chevron" aria-hidden="true" />
+          </button>
+          <div className="toc-panel" hidden={!open}>
+            {list}
+          </div>
+        </>
+      ) : (
+        <>
+          <p className="toc-title">Sommaire</p>
+          {list}
+        </>
+      )}
 
-      {/* Heading list */}
-      <ul
-        className={`${isOpen ? 'block' : 'hidden'} md:block`}
-        style={{
-          listStyle: 'none',
-          padding: 0,
-          margin: '1rem 0 0 0',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '0.5rem',
-          borderTop: '1px solid var(--color-border, #262626)',
-          paddingTop: '0.85rem',
-        }}
-      >
-        {headings.map((heading) => {
-          const isActive = activeId === heading.id;
-          const isH3 = heading.level === 3;
+      <style>{`
+        .toc { font-family: var(--font-body); }
+        .toc-title {
+          font-size: 0.72rem;
+          font-weight: 600;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: var(--color-cream-dim);
+          margin: 0;
+        }
+        .toc-list { list-style: none; margin: 0; padding: 0; }
+        .toc-list li + li { margin-top: 0.15rem; }
+        .toc-list a {
+          display: block;
+          position: relative;
+          padding: 0.4rem 0 0.4rem 1rem;
+          font-size: 0.875rem;
+          line-height: 1.4;
+          color: var(--color-cream-dim);
+          text-decoration: none;
+          border-left: 1px solid var(--color-border-strong);
+          transition: color 0.2s ease, border-color 0.2s ease;
+        }
+        .toc-list .toc-sub a { padding-left: 1.75rem; font-size: 0.8125rem; color: var(--color-cream-muted); }
+        .toc-list a:hover { color: var(--color-cream); }
+        .toc-list a.is-active { color: var(--color-accent); border-left-color: var(--color-accent); }
 
-          return (
-            <li
-              key={heading.id}
-              style={{
-                paddingLeft: isH3 ? '1rem' : '0',
-                fontSize: isH3 ? '0.85rem' : '0.9rem',
-                lineHeight: 1.4,
-              }}
-            >
-              <a
-                href={`#${heading.id}`}
-                onClick={(e) => scrollToHeading(e, heading.id)}
-                style={{
-                  color: isActive
-                    ? 'var(--color-accent, #39e58c)'
-                    : 'var(--color-cream-dim, #a3a3a3)',
-                  textDecoration: 'none',
-                  display: 'inline-block',
-                  transition: 'color 0.2s ease, transform 0.2s ease',
-                  fontWeight: isActive ? 500 : 400,
-                }}
-                className="hover:text-[var(--color-cream)] hover:translate-x-0.5"
-              >
-                {heading.text}
-              </a>
-            </li>
-          );
-        })}
-      </ul>
+        .toc--sidebar .toc-title { margin-bottom: 1rem; }
+        .toc--sidebar .toc-list { max-height: calc(100vh - 260px); overflow-y: auto; scrollbar-width: thin; }
+
+        .toc--collapsible {
+          background: var(--color-surface);
+          border: 1px solid var(--color-border);
+          border-radius: 12px;
+        }
+        .toc-toggle {
+          width: 100%;
+          min-height: 52px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 0 1.25rem;
+          background: none;
+          border: 0;
+          color: var(--color-cream);
+          cursor: pointer;
+        }
+        .toc-toggle .toc-title { color: var(--color-cream); }
+        .toc-chevron {
+          width: 9px;
+          height: 9px;
+          border-right: 1.5px solid var(--color-accent);
+          border-bottom: 1.5px solid var(--color-accent);
+          transform: translateY(-3px) rotate(45deg);
+          transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .toc-toggle[aria-expanded='true'] .toc-chevron { transform: translateY(2px) rotate(-135deg); }
+        .toc-panel { padding: 0 1.25rem 1.1rem; }
+        .toc-panel .toc-list a { padding-block: 0.55rem; }
+        @media (prefers-reduced-motion: reduce) {
+          .toc-chevron { transition: none; }
+        }
+      `}</style>
     </nav>
   );
 }

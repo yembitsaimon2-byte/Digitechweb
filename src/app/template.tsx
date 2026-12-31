@@ -43,7 +43,9 @@ export default function Template({ children }: { children: React.ReactNode }) {
         );
     requestAnimationFrame(() => reveal());
     return () => {
+      // Interrompue (navigation rapide, remontage) : ne jamais laisser la page à opacity 0
       tween.kill();
+      gsap.set(el, { clearProps: 'transform,opacity' });
     };
   }, []);
 

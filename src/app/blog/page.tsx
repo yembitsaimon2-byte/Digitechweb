@@ -88,7 +88,8 @@ export default function BlogPage() {
       {/* Liste des articles */}
       <section
         style={{
-          paddingBlock: 'var(--section-md)',
+          paddingTop: 'clamp(2.5rem, 5vw, 4rem)',
+          paddingBottom: 'var(--section-md)',
           paddingInline: 'var(--grid-gutter)',
           minHeight: '400px',
         }}

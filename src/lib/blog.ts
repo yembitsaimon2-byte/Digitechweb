@@ -122,6 +122,51 @@ export function renderMarkdownToHtml(markdown: string): string {
 }
 
 /**
+ * Mise en forme éditoriale du HTML (le markdown source n'est pas modifié) :
+ *  - liens externes : target="_blank" rel="noopener noreferrer" ;
+ *  - premier blockquote commençant par un titre en gras (« En bref ») : carte récapitulative,
+ *    ses éléments séparés par « · » deviennent une liste ;
+ *  - section « Questions fréquentes » : chaque H3 + sa réponse devient un accordéon <details>.
+ */
+export function enhanceArticleHtml(html: string): string {
+  let out = html.replace(
+    /<a href="(https?:\/\/(?!(?:www\.)?digitechweb\.online)[^"]+)"/g,
+    '<a href="$1" target="_blank" rel="noopener noreferrer"'
+  );
+
+  out = out.replace(
+    /<blockquote>\s*<p><strong>([^<]+)<\/strong>(?:<br>)?\s*([\s\S]*?)<\/p>\s*<\/blockquote>/,
+    (_m, title: string, body: string) => {
+      const items = body
+        .split(/\s+·\s+/)
+        .map((t) => t.trim())
+        .filter(Boolean);
+      const list = items.map((t) => `<li>${t}</li>`).join('');
+      return `<aside class="blog-tldr" aria-label="${title.trim()}"><p class="blog-tldr-title">${title.trim()}</p><div class="blog-tldr-list"><ul>${list}</ul></div></aside>`;
+    }
+  );
+
+  out = out.replace(
+    /(<h2 id="questions-frequentes">[\s\S]*?<\/h2>\n?)([\s\S]*?)(?=<h2 |$)/,
+    (_m, h2: string, body: string) => {
+      const parts = body.split(/(?=<h3 id=")/).filter((x) => x.trim());
+      if (!parts.length || !parts.every((x) => x.startsWith('<h3 '))) return _m;
+      const items = parts
+        .map((part) => {
+          const m = part.match(/^<h3 id="([^"]+)">([\s\S]*?)<\/h3>\n?([\s\S]*)$/);
+          if (!m) return part;
+          const [, id, question, answer] = m;
+          return `<details class="blog-faq-item" id="${id}"><summary><span>${question}</span><span class="blog-faq-icon" aria-hidden="true"></span></summary><div class="blog-faq-answer">${answer.trim()}</div></details>`;
+        })
+        .join('');
+      return `${h2}<div class="blog-faq">${items}</div>\n`;
+    }
+  );
+
+  return out;
+}
+
+/**
  * Récupère tous les articles de blog.
  * Par défaut en production, filtre les brouillons. En dev, les inclut pour prévisualisation.
  */
@@ -191,7 +236,7 @@ export function getPostBySlug(
     const readingTime = calculateReadingTime(content);
     const headings = extractHeadings(content);
     const faqs = extractFaqs(content);
-    const htmlContent = renderMarkdownToHtml(content);
+    const htmlContent = enhanceArticleHtml(renderMarkdownToHtml(content));
 
     return {
       title: data.title || '',
