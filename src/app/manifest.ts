@@ -10,16 +10,23 @@ export default function manifest(): MetadataRoute.Manifest {
     display: 'standalone',
     background_color: '#0A0A0A',
     theme_color: '#0A0A0A',
+    // Nouvelles icônes (globe crème sur fond noir) : src/app/icon.png, apple-icon.png, favicon.ico
     icons: [
       {
-        src: '/icons/icon-192.png',
-        sizes: '192x192',
+        src: '/icon.png',
+        sizes: '512x512',
+        type: 'image/png',
+        purpose: 'any',
+      },
+      {
+        src: '/apple-icon.png',
+        sizes: '180x180',
         type: 'image/png',
       },
       {
-        src: '/icons/icon-512.png',
-        sizes: '512x512',
-        type: 'image/png',
+        src: '/favicon.ico',
+        sizes: '16x16 32x32 48x48 256x256',
+        type: 'image/x-icon',
       },
     ],
   };
