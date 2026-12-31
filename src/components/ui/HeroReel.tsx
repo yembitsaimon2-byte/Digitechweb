@@ -3,14 +3,14 @@
 import { useEffect, useRef, useState } from 'react';
 
 const REEL = {
-  mp4: '/videos/boba-casa-reel.mp4',
-  posterJpg: '/videos/boba-casa-reel-poster.jpg',
-  posterWebp: '/videos/boba-casa-reel-poster.webp',
-  posterAvif: '/videos/boba-casa-reel-poster.avif',
+  mp4: '/videos/boba-casa-demo.mp4',
+  posterJpg: '/videos/boba-casa-demo-poster.jpg',
+  posterWebp: '/videos/boba-casa-demo-poster.webp',
+  posterAvif: '/videos/boba-casa-demo-poster.avif',
 };
 
 /**
- * HeroReel — démo BOBA CASA dans un cadre de téléphone.
+ * HeroReel — démo BOBA CASA (site seul) dans un écran paysage 16:10.
  * - L'image d'attente s'affiche d'abord ; la vidéo n'est montée qu'après
  *   le chargement complet de la page (puis un temps calme du navigateur).
  * - Inclinaison 3D qui suit doucement la souris (souris fine uniquement).
@@ -98,7 +98,7 @@ export default function HeroReel() {
     const tick = () => {
       cx += (tx - cx) * 0.08;
       cy += (ty - cy) * 0.08;
-      frame.style.transform = `rotateY(${(-6 + cx * 10).toFixed(2)}deg) rotateX(${(3 - cy * 8).toFixed(2)}deg)`;
+      frame.style.transform = `rotateY(${(-4 + cx * 8).toFixed(2)}deg) rotateX(${(2 - cy * 6).toFixed(2)}deg)`;
       if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) raf = requestAnimationFrame(tick);
       else raf = 0;
     };
@@ -136,8 +136,8 @@ export default function HeroReel() {
             <img
               src={REEL.posterJpg}
               alt="Démo du site BOBA CASA, bar à bubble tea"
-              width={720}
-              height={1280}
+              width={1280}
+              height={800}
               decoding="async"
               fetchPriority="low"
               className="hero-reel-media"
@@ -169,16 +169,18 @@ export default function HeroReel() {
           flex-direction: column;
           align-items: center;
           gap: 1rem;
+          width: 100%;
         }
         .hero-reel-stage {
-          perspective: 1200px;
-          width: min(68vw, 280px);
+          perspective: 1600px;
+          width: 100%;
+          max-width: 560px;
         }
         .hero-reel-frame {
           position: relative;
-          aspect-ratio: 9 / 16;
-          border-radius: 34px;
-          padding: 7px;
+          aspect-ratio: 16 / 10;
+          border-radius: 18px;
+          padding: 6px;
           background: #0b0b0b;
           border: 1px solid rgba(255, 255, 255, 0.14);
           box-shadow:
@@ -192,10 +194,10 @@ export default function HeroReel() {
         .hero-reel-frame picture { display: contents; }
         .hero-reel-media {
           position: absolute;
-          inset: 7px;
-          width: calc(100% - 14px);
-          height: calc(100% - 14px);
-          border-radius: 27px;
+          inset: 6px;
+          width: calc(100% - 12px);
+          height: calc(100% - 12px);
+          border-radius: 13px;
           object-fit: cover;
           display: block;
           background: #000;
@@ -216,8 +218,8 @@ export default function HeroReel() {
           color: var(--color-cream-dim);
         }
         @media (min-width: 1025px) {
-          .hero-reel-stage { width: clamp(240px, 21vw, 300px); }
-          .hero-reel-frame { transform: rotateY(-6deg) rotateX(3deg); }
+          .hero-reel-stage { max-width: 620px; }
+          .hero-reel-frame { transform: rotateY(-4deg) rotateX(2deg); }
         }
       `}</style>
     </figure>

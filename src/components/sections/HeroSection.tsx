@@ -358,7 +358,7 @@ export default function HeroSection() {
         }
         .hero-left { grid-area: copy; align-self: end; }
         .hero-services-wrap { grid-area: serv; align-self: start; }
-        .hero-right { grid-area: media; display: flex; justify-content: center; }
+        .hero-right { grid-area: media; display: flex; justify-content: center; align-items: center; min-width: 0; }
         .hero-services {
           list-style: none;
           margin: 0 0 1rem;
