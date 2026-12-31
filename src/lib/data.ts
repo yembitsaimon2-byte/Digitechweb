@@ -250,6 +250,49 @@ export const PROJECTS: Project[] = [
     status: 'published',
   },
   {
+    id: 'project-04',
+    number: '04',
+    title: 'DORCAS MOÏRA',
+    category: 'Site web (Portfolio)',
+    description:
+      'Un portfolio éditorial et immersif pour une mannequin, pensé d\'abord pour le mobile : direction artistique haute couture, galeries photo et vidéo.',
+    slug: 'dorcas-moira',
+    tagline: 'Portfolio mode pour une mannequin, pensé mobile.',
+    video: '/videos/dorcas-moira.mp4',
+    poster: '/videos/dorcas-moira-poster.jpg',
+    images: [],
+    url: 'https://www.dorcasmoiraportfolio.live',
+    challenge:
+      'Présenter l\'univers d\'une mannequin (Afro Fashion Muse) de façon aussi élégante qu\'un magazine de mode, avec une priorité absolue au mobile.',
+    solution:
+      'Direction artistique noir et cuivre, hero éditorial avec photo détourée, chapitres photo, vidéo, comp card (mensurations), parcours, contact WhatsApp et réseaux sociaux.',
+    technologies: [
+      'HTML/CSS/JS',
+      'GSAP',
+      'Déploiement Vercel',
+      'Domaine personnalisé',
+      'Optimisation des images (AVIF/WebP)',
+      'Référencement',
+    ],
+    status: 'published',
+  },
+  {
+    id: 'project-01',
+    number: '01',
+    title: 'SUSHI SENSATION',
+    category: 'Site web',
+    description:
+      'Un site vitrine élégant pour un restaurant japonais, pensé pour donner envie et faciliter la réservation en ligne.',
+    slug: 'sushi-sensation',
+    tagline: 'Site web vitrine d’un restaurant japonais, avec réservation.',
+    video: '/videos/sushi-sensation.mp4',
+    images: [
+      '/images/sushi-sensation/sushi-01.png',
+      '/images/sushi-sensation/sushi-02.png',
+      '/images/sushi-sensation/sushi-03.png',
+    ],
+  },
+  {
     id: 'project-06',
     number: '06',
     title: 'Bedi Event',
@@ -270,22 +313,6 @@ export const PROJECTS: Project[] = [
     url: 'https://bedi-event-portfolio.vercel.app',
     linkExternal: true,
     status: 'published',
-  },
-  {
-    id: 'project-01',
-    number: '01',
-    title: 'SUSHI SENSATION',
-    category: 'Site web',
-    description:
-      'Un site vitrine élégant pour un restaurant japonais, pensé pour donner envie et faciliter la réservation en ligne.',
-    slug: 'sushi-sensation',
-    tagline: 'Site web vitrine d’un restaurant japonais, avec réservation.',
-    video: '/videos/sushi-sensation.mp4',
-    images: [
-      '/images/sushi-sensation/sushi-01.png',
-      '/images/sushi-sensation/sushi-02.png',
-      '/images/sushi-sensation/sushi-03.png',
-    ],
   },
   {
     id: 'project-02',
@@ -317,33 +344,6 @@ export const PROJECTS: Project[] = [
       '/images/digiautocars/digiautocars-03.jpg',
       '/images/digiautocars/digiautocars-04.png',
     ],
-  },
-  {
-    id: 'project-04',
-    number: '04',
-    title: 'DORCAS MOÏRA',
-    category: 'Site web (Portfolio)',
-    description:
-      'Un portfolio éditorial et immersif pour une mannequin, pensé d\'abord pour le mobile : direction artistique haute couture, galeries photo et vidéo.',
-    slug: 'dorcas-moira',
-    tagline: 'Portfolio mode pour une mannequin, pensé mobile.',
-    video: '/videos/dorcas-moira.mp4',
-    poster: '/videos/dorcas-moira-poster.jpg',
-    images: [],
-    url: 'https://www.dorcasmoiraportfolio.live',
-    challenge:
-      'Présenter l\'univers d\'une mannequin (Afro Fashion Muse) de façon aussi élégante qu\'un magazine de mode, avec une priorité absolue au mobile.',
-    solution:
-      'Direction artistique noir et cuivre, hero éditorial avec photo détourée, chapitres photo, vidéo, comp card (mensurations), parcours, contact WhatsApp et réseaux sociaux.',
-    technologies: [
-      'HTML/CSS/JS',
-      'GSAP',
-      'Déploiement Vercel',
-      'Domaine personnalisé',
-      'Optimisation des images (AVIF/WebP)',
-      'Référencement',
-    ],
-    status: 'published',
   },
 ];
 
