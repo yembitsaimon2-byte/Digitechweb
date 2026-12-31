@@ -25,13 +25,11 @@ export const metadata: Metadata = {
     siteName: 'Digitech Web',
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
-    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Digitech Web' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
-    images: ['/og-image.jpg'],
   },
 };
 

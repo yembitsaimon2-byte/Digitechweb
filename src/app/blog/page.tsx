@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SHARE_IMAGE } from '@/lib/seo';
 import { getAllPosts } from '@/lib/blog';
 import BlogListClient from '@/components/blog/BlogListClient';
 import CtaSection from '@/components/sections/CtaSection';
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
     siteName: 'Digitech Web',
     locale: 'fr_FR',
     type: 'website',
+    images: [SHARE_IMAGE],
   },
 };
 

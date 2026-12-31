@@ -12,8 +12,12 @@ interface PageSeo {
  * Canonique + Open Graph propres à une page, toujours sur https://www.digitechweb.online.
  * openGraph est réécrit en entier : Next fusionne les métadonnées de façon superficielle,
  * un objet partiel ferait perdre siteName, locale… hérités du layout.
- * L'image de partage vient de src/app/opengraph-image.tsx (convention de fichier, héritée).
+ * Images : routes générées src/app/opengraph-image.tsx et twitter-image.tsx. Elles sont citées
+ * explicitement car un openGraph/twitter défini par la page remplace celui du parent, image comprise.
  */
+export const SHARE_IMAGE = { url: '/opengraph-image', width: 1200, height: 630, alt: 'Digitech Web — Agence Digitale Premium' };
+export const TWITTER_IMAGE = '/twitter-image';
+
 export function pageSeo({ path, title, description }: PageSeo): Metadata {
   const url = path === '/' ? SITE_URL : `${SITE_URL}${path}`;
   return {
@@ -27,11 +31,13 @@ export function pageSeo({ path, title, description }: PageSeo): Metadata {
       url,
       title,
       description,
+      images: [SHARE_IMAGE],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
+      images: [TWITTER_IMAGE],
     },
   };
 }

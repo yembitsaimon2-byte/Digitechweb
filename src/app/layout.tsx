@@ -84,21 +84,12 @@ export const metadata: Metadata = {
     title: 'Digitech Web — Agence Digitale Premium',
     description:
       'Nous concevons des expériences numériques, des logiciels et des identités digitales qui transforment les idées ambitieuses en projets concrets.',
-    images: [
-      {
-        url: '/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Digitech Web — Agence Digitale',
-      },
-    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Digitech Web — Agence Digitale Premium',
     description:
       'Nous concevons des expériences numériques, des logiciels et des identités digitales qui transforment les idées ambitieuses en projets concrets.',
-    images: ['/og-image.jpg'],
   },
   // Pas de canonique ici : chaque page déclare la sienne (sinon toutes héritent de celle de l'accueil)
   alternates: {
