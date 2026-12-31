@@ -80,7 +80,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'fr_FR',
-    url: 'https://www.digitechweb.online',
     siteName: 'Digitech Web',
     title: 'Digitech Web — Agence Digitale Premium',
     description:
@@ -101,8 +100,8 @@ export const metadata: Metadata = {
       'Nous concevons des expériences numériques, des logiciels et des identités digitales qui transforment les idées ambitieuses en projets concrets.',
     images: ['/og-image.jpg'],
   },
+  // Pas de canonique ici : chaque page déclare la sienne (sinon toutes héritent de celle de l'accueil)
   alternates: {
-    canonical: 'https://www.digitechweb.online',
     types: {
       'application/rss+xml': 'https://www.digitechweb.online/blog/rss.xml',
     },

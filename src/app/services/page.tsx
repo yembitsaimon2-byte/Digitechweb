@@ -1,16 +1,17 @@
 import type { Metadata } from 'next';
+import { pageSeo } from '@/lib/seo';
 import { SERVICES } from '@/lib/data';
 import Link from 'next/link';
 import MotionServiceShowcase from '@/components/ui/MotionServiceShowcase';
 import MethodSection from '@/components/sections/MethodSection';
 import GuaranteesSection from '@/components/sections/GuaranteesSection';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageSeo({
+  path: '/services',
   title: 'Nos Services — Digitech Web',
   description:
     'Sites web, logiciels sur mesure, applications mobiles, e-commerce, identité visuelle, stratégie digitale et référencement. Découvrez tous les services de Digitech Web.',
-  alternates: { canonical: 'https://www.digitechweb.online/services' },
-};
+});
 
 export default function ServicesPage() {
   return (

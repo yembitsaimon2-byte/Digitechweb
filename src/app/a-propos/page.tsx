@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
+import { pageSeo } from '@/lib/seo';
 import Link from 'next/link';
 import { TECHNOLOGIES } from '@/lib/data';
 import IntroSection from '@/components/sections/IntroSection';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageSeo({
+  path: '/a-propos',
   title: 'À propos — Digitech Web',
   description:
     'Découvrez Digitech Web, studio digital fondé par Yembit Saïmon. Notre vision, notre méthode et notre équipe au service de vos projets ambitieux.',
-  alternates: { canonical: 'https://www.digitechweb.online/a-propos' },
-};
+});
 
 export default function AProposPage() {
   return (

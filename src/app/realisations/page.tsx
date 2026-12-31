@@ -1,16 +1,17 @@
 import type { Metadata } from 'next';
+import { pageSeo } from '@/lib/seo';
 import Link from 'next/link';
 import { PROJECTS } from '@/lib/data';
 import { ProjectVisual } from '@/components/sections/ProjectsSection';
 import CtaSection from '@/components/sections/CtaSection';
 import MotionRealisationsShowcase from '@/components/ui/MotionRealisationsShowcase';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageSeo({
+  path: '/realisations',
   title: 'Réalisations — Digitech Web',
   description:
     'Découvrez les projets conçus et développés par Digitech Web : sites web, logiciels, applications et expériences digitales.',
-  alternates: { canonical: 'https://www.digitechweb.online/realisations' },
-};
+});
 
 export default function RealisationsPage() {
   return (

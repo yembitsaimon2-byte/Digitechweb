@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
+import { pageSeo } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageSeo({
+  path: '/politique-de-confidentialite',
   title: 'Politique de Confidentialité — Digitech Web',
-  description: 'Politique de confidentialité et gestion des données personnelles de Digitech Web.',
-  alternates: { canonical: 'https://www.digitechweb.online/politique-de-confidentialite' },
-};
+  description:
+    'Politique de confidentialité et gestion des données personnelles de Digitech Web.',
+});
 
 export default function PolitiqueConfidentialitePage() {
   return (

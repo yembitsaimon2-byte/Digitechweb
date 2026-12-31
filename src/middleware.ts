@@ -8,7 +8,17 @@ import { COUNTRY_COOKIE } from './lib/geo';
  * Ne réécrit pas la page et ne la rend pas dynamique (les pages restent statiques).
  * Sans en-tête (local, autre hébergeur) : rien n'est posé, le navigateur sert de repli.
  */
+const CANONICAL_ORIGIN = 'https://www.digitechweb.online';
+
 export function middleware(request: NextRequest) {
+  // Secours SEO : l'adresse *.vercel.app de production renvoie vers le vrai domaine (308, même chemin et paramètres).
+  // Les déploiements de prévisualisation (VERCEL_ENV 'preview') et localhost ne sont pas concernés.
+  const host = (request.headers.get('host') || '').split(':')[0].toLowerCase();
+  if (host.endsWith('.vercel.app') && process.env.VERCEL_ENV === 'production') {
+    const { pathname, search } = request.nextUrl;
+    return NextResponse.redirect(`${CANONICAL_ORIGIN}${pathname}${search}`, 308);
+  }
+
   const response = NextResponse.next();
   const header = request.headers.get('x-vercel-ip-country');
   const country = header && /^[A-Za-z]{2}$/.test(header) ? header.toUpperCase() : null;

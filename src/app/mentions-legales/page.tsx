@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
+import { pageSeo } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageSeo({
+  path: '/mentions-legales',
   title: 'Mentions Légales — Digitech Web',
-  description: 'Mentions légales de l\'agence digitale Digitech Web, fondée par Yembit Saïmon.',
-  alternates: { canonical: 'https://www.digitechweb.online/mentions-legales' },
-};
+  description:
+    'Mentions légales de l\'agence digitale Digitech Web, fondée par Yembit Saïmon.',
+});
 
 export default function MentionsLegalesPage() {
   return (
